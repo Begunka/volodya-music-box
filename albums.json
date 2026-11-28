@@ -15569,5 +15569,25 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/6776"
+ },
+ {
+  "title": "Mars Audiac Quintet",
+  "artist": "Stereolab",
+  "date": "1994-08-09",
+  "tracks": 15,
+  "year": "1994",
+  "id": 753,
+  "added": "2026-11-28T21:29:19",
+  "genres": [
+   "Rock"
+  ],
+  "styles": [
+   "Experimental",
+   "Indie Rock",
+   "Post Rock"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
