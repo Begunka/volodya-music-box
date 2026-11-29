@@ -15589,5 +15589,23 @@
   "genre_src": "discogs",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "AMOSAT",
+  "artist": "Melaina Kol",
+  "date": "2021-11-28",
+  "tracks": 13,
+  "year": "2021",
+  "id": 754,
+  "added": "2026-11-29T12:15:06",
+  "genres": [
+   "Rock"
+  ],
+  "styles": [
+   "Indie Rock"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
