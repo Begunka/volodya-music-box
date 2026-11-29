@@ -15607,5 +15607,27 @@
   "genre_src": "discogs",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "Emperor Tomato Ketchup",
+  "artist": "Stereolab",
+  "date": "1996-04-05",
+  "tracks": 13,
+  "year": "1996",
+  "id": 755,
+  "added": "2026-11-29T14:57:36",
+  "genres": [
+   "Electronic",
+   "Rock",
+   "Pop"
+  ],
+  "styles": [
+   "Indie Rock",
+   "Post Rock",
+   "Krautrock"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
