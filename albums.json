@@ -15632,5 +15632,23 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/6806"
+ },
+ {
+  "title": "Deaf Dumb Blind (Summun Bukmun Umyun)",
+  "artist": "Pharoah Sanders",
+  "date": "1970-10-01",
+  "tracks": 2,
+  "year": "1970",
+  "id": 756,
+  "added": "2026-11-30T12:48:59",
+  "genres": [
+   "Jazz"
+  ],
+  "styles": [
+   "Free Jazz"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
