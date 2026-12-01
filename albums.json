@@ -15671,5 +15671,25 @@
   "genre_src": "discogs",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "Axis: Bold As Love",
+  "artist": "Jimi Hendrix",
+  "date": "2010-01-01",
+  "tracks": 13,
+  "year": "1967",
+  "id": 758,
+  "added": "2026-12-01T13:39:52",
+  "genres": [
+   "Rock"
+  ],
+  "styles": [
+   "Psychedelic Rock",
+   "Blues Rock"
+  ],
+  "genre_src": "discogs",
+  "reissue_year": "2010",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
