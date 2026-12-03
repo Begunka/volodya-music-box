@@ -15692,5 +15692,25 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/6833"
+ },
+ {
+  "title": "Dig Your Own Hole",
+  "artist": "The Chemical Brothers",
+  "date": "1997-03-26",
+  "tracks": 11,
+  "year": "1997",
+  "id": 759,
+  "added": "2026-12-03T19:56:55",
+  "genres": [
+   "Electronic"
+  ],
+  "styles": [
+   "Breakbeat",
+   "Techno",
+   "Big Beat"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
