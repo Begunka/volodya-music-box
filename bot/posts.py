@@ -10,6 +10,10 @@
 
 python bot/posts.py            — только отчёт
 python bot/posts.py --apply    — записать найденное в albums.json и пересобрать data.json
+python bot/posts.py --export result.json [--apply]
+    — вместо веб-ленты взять экспорт истории канала из Telegram Desktop
+      (Экспорт истории → формат JSON, медиа не нужны). Веб-лента у канала
+      может быть закрыта (t.me/s/… перенаправляет на t.me/…, если запрещено копирование).
 """
 import html
 import json
@@ -21,7 +25,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from parser import parse_post, is_track_post, album_key, clean_title, norm  # noqa: E402
+from parser import parse_post, is_track_post, album_key, clean_title, norm, flatten_export_text  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CHANNEL = "volodyamusicbox"
@@ -111,6 +115,19 @@ def read_channel():
     return posts
 
 
+def read_export(path):
+    """Посты из экспорта Telegram Desktop (result.json)."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    posts = {}
+    for m in data.get("messages", []):
+        if m.get("type") != "message":
+            continue
+        text, links = flatten_export_text(m.get("text", ""))
+        audio = m.get("media_type") in ("audio_file", "voice_message")
+        posts[m["id"]] = {"id": m["id"], "text": text.strip(), "links": links, "audio": audio}
+    return posts
+
+
 def soft(s):
     return norm(clean_title(s or ""))
 
@@ -118,7 +135,12 @@ def soft(s):
 def main():
     apply = "--apply" in sys.argv
     albums = json.loads((ROOT / "albums.json").read_text(encoding="utf-8"))
-    posts = read_channel()
+    if "--export" in sys.argv:
+        posts = read_export(sys.argv[sys.argv.index("--export") + 1])
+    else:
+        posts = read_channel()
+        if not posts:
+            sys.exit("Веб-лента канала закрыта. Нужен экспорт истории: python bot/posts.py --export result.json")
     print(f"Постов с текстом: {sum(1 for p in posts.values() if p['text'])}, всего {len(posts)}")
 
     used = {int(a["post_url"].rsplit("/", 1)[1]) for a in albums if a.get("post_url")}
