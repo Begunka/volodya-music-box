@@ -656,13 +656,24 @@ async function archive(env) {
 const norm = s => (s || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/ё/g, "е");
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+// Подпись инлайн-карточки. Ссылка на пост прямо в тексте: кнопку под сообщением видят не все.
+// Длина держится в пределах 1024 (лимит подписи к фото), хотя сейчас это текст с превью (лимит 4096).
+const POST_RE = /^https:\/\/t\.me\/volodyamusicbox\/\d+$/;
+const cut = (s, n) => { s = String(s ?? ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
+function cardText(a, styles) {
+  const post = POST_RE.test(a.post_url || "") ? a.post_url : "";
+  return `💽 <b>${esc(cut(a.title, 300))}</b> — ${esc(cut(a.artist || "?", 200))}${a.year ? ` (${a.year})` : ""}`
+    + (styles ? `\n${esc(cut(styles, 150))}` : "")
+    + `\nиз архива @volodyamusicbox`
+    + (post ? `\n<a href="${post}">Пост в канале</a>`
+            : `\nВ канале не публиковался. Ссылки на сервисы — в карточке архива.`);
+}
+
 const VIA = { sender: "s", private: "p", group: "g", supergroup: "g", channel: "c" };
 function card(a, env, title, via) {
   const cover = a.has_cover ? `${env.PAGES}covers/jpg/${a.id}.jpg` : null;
   const styles = (a.styles || []).slice(0, 3).join(", ");
-  const text = `💽 <b>${esc(a.title)}</b> — ${esc(a.artist || "?")}${a.year ? ` (${a.year})` : ""}`
-    + (styles ? `\n${esc(styles)}` : "")
-    + `\nиз архива @volodyamusicbox`;
+  const text = cardText(a, styles);
   const res = {
     type: "article",
     id: `a${a.id}-${title ? "r" : "s"}`,
