@@ -431,10 +431,13 @@ def backfill_ids(packs, deadline, names, albums):
     n = 0
     for k in sorted(packs):
         for aid, info in packs[k].items():
-            if not info.get("crew") or (has_ids(info) and "ry" in info):
+            a = by_id.get(int(aid)) or {}
+            y = str(a.get("year") or "")
+            # год альбома поправили (голосование, years_fix) — релиз теперь поздний, а пометки нет: перевыбрать
+            stale = y.isdigit() and int(info.get("ry") or 0) > int(y) + 1 and not info.get("late")
+            if not info.get("crew") or (has_ids(info) and "ry" in info and not stale):
                 continue
             m = re.search(r"/release/(\d+)", info.get("src", ""))
-            a = by_id.get(int(aid)) or {}
             if not m:
                 continue
             if time.time() > deadline:
