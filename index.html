@@ -30,7 +30,7 @@ img{max-width:100%}
 /* Layout: a record crate — sticky search bar, a dense wall of sleeves, a sheet that slides up for one record. */
 :root{
   --bg:#f5f1ea; --surface:#fffdf9; --ink:#1c1915; --muted:#6f675b; --line:#e3dccf;
-  --accent:#b8500f; --accent-ink:#ffffff; --chip:#ece5d9; --shade:rgba(24,18,10,.45);
+  --accent:#b8500f; --accent-ink:#ffffff; --chip:#ece5d9; --shade:rgba(24,18,10,.45); --link:#1f5ca3;
   --display:"Unbounded","Golos Text",system-ui,sans-serif;
   --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
@@ -38,21 +38,21 @@ img{max-width:100%}
 /* «Винил» (по умолчанию): тёплая бумага и янтарь */
 :root[data-theme="dark"]{
   --bg:#121110; --surface:#1b1917; --ink:#f2ede6; --muted:#a39a8b; --line:#2c2925;
-  --accent:#f0a23b; --accent-ink:#1a1206; --chip:#262320; --shade:rgba(0,0,0,.62); color-scheme:dark}
+  --accent:#f0a23b; --accent-ink:#1a1206; --chip:#262320; --shade:rgba(0,0,0,.62); --link:#7fb4f5; color-scheme:dark}
 /* «Индиго»: прежнее холодное оформление */
 :root[data-skin="indigo"]{
   --bg:#f3f4f7; --surface:#ffffff; --ink:#14161c; --muted:#646a7a; --line:#dfe2ea;
-  --accent:#2a44e6; --accent-ink:#ffffff; --chip:#e7e9f1; --shade:rgba(10,12,20,.45)}
+  --accent:#2a44e6; --accent-ink:#ffffff; --chip:#e7e9f1; --shade:rgba(10,12,20,.45); --link:#2747c4}
 :root[data-skin="indigo"][data-theme="dark"]{
   --bg:#0f1116; --surface:#181b23; --ink:#eceef4; --muted:#9097a8; --line:#272b36;
-  --accent:#8c9cff; --accent-ink:#0f1116; --chip:#20242e; --shade:rgba(0,0,0,.6)}
+  --accent:#8c9cff; --accent-ink:#0f1116; --chip:#20242e; --shade:rgba(0,0,0,.6); --link:#9fb2ff}
 /* «Мох»: зелёное */
 :root[data-skin="moss"]{
   --bg:#f1f5f1; --surface:#ffffff; --ink:#131a16; --muted:#5d6b63; --line:#dbe4dd;
-  --accent:#1f7a4d; --accent-ink:#ffffff; --chip:#e4ece6; --shade:rgba(8,16,12,.45)}
+  --accent:#1f7a4d; --accent-ink:#ffffff; --chip:#e4ece6; --shade:rgba(8,16,12,.45); --link:#1c5a96}
 :root[data-skin="moss"][data-theme="dark"]{
   --bg:#0e1311; --surface:#161d1a; --ink:#e9efe9; --muted:#8f9c94; --line:#25312b;
-  --accent:#6fd39a; --accent-ink:#08130d; --chip:#1d2723; --shade:rgba(0,0,0,.6)}
+  --accent:#6fd39a; --accent-ink:#08130d; --chip:#1d2723; --shade:rgba(0,0,0,.6); --link:#86bdf0}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
@@ -163,6 +163,16 @@ main{padding-block:16px 40px}
 .crew{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;line-height:1.35;margin:0}
 .crew dt{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
 .crew dd{margin:0;color:var(--muted)}
+.crew .who{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.crew .who[aria-expanded="true"]{text-decoration-thickness:2px}
+.crew .who:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:2px}
+.crew .also{grid-column:1/-1;min-width:0;margin:2px 0 8px;padding:8px 10px;border-left:2px solid var(--link);background:color-mix(in srgb,var(--link) 6%,transparent);border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.crew .also>span{font-size:12px;color:var(--muted)}
+.crew .also button{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.crew .also img,.crew .also .ph{width:40px;height:40px;border-radius:4px;object-fit:cover;background:var(--chip)}
+.crew .also button>span{min-width:0}
+.crew .also b{display:block;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crew .also i{display:block;font-style:normal;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .author{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin:0 0 12px}
 .author b{color:var(--ink);font-weight:600}
 .y .heart{color:var(--accent)}
@@ -745,11 +755,28 @@ textarea.field{min-height:90px;resize:vertical}
 
   // справка: Википедия + состав из Discogs, по 50 альбомов в файле, грузится при открытии
   const infoPacks = {};
+  // люди, которые есть в составе нескольких альбомов архива (собирает bot/wiki.py, по discogs id)
+  let peopleIdx = null;
+  const people = () => peopleIdx = peopleIdx || fetch("wiki/people.json").then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  function crewRow(ppl, [n, r, pid]){
+    const multi = pid && ppl[pid];
+    return `<dt>${multi ? `<button class="who" type="button" data-pid="${pid}" aria-expanded="false">${esc(n)}</button>` : esc(n)}</dt><dd>${esc(r)}</dd>`;
+  }
+  function alsoBox(pid, cur){
+    const [name, list] = peopleIdx_v[pid] || ["", []];
+    const rows = list.filter(([aid]) => aid !== cur).map(([aid, role]) => {
+      const a = all.find(x => x.id === aid); if (!a) return "";
+      return `<button type="button" data-id="${a.id}">${a.has_cover ? `<img src="covers/${a.id}.${a.cover_ext || "webp"}" alt="" loading="lazy">` : `<div class="ph"></div>`}<span><b>${esc(a.title)}</b><i>${esc(a.artist || "")}${a.year ? " · " + a.year : ""} — ${esc(role)}</i></span></button>`;
+    }).join("");
+    return `<div class="also" data-for="${pid}"><span>${esc(name)} — ещё в архиве:</span>${rows}</div>`;
+  }
+  let peopleIdx_v = {};
   function showInfo(id){
     const box = $("s-info"); box.hidden = true; box.innerHTML = "";
     const k = Math.floor(id / 50);
     infoPacks[k] = infoPacks[k] || fetch(`wiki/pack-${k}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
-    infoPacks[k].then(p => {
+    Promise.all([infoPacks[k], people()]).then(([p, ppl]) => {
+      peopleIdx_v = ppl;
       const w = p[id]; if (!w || openId !== id) return;
       let html = "";
       if (w.text) {
@@ -759,7 +786,7 @@ textarea.field{min-height:90px;resize:vertical}
           <div class="src"><button class="lnk" type="button" id="s-txtmore" hidden>Читать дальше</button><span id="s-txtsep" hidden> · </span><a href="${esc(w.url)}" target="_blank" rel="noopener">${w.ru ? "Оригинал в Википедии" : "Википедия"}</a>, CC BY-SA</div>`;
       }
       if (w.crew && w.crew.length) {
-        const lim = 8, row = ([n, r]) => `<dt>${esc(n)}</dt><dd>${esc(r)}</dd>`;
+        const lim = 8, row = x => crewRow(ppl, x);
         html += `<h4>Состав и запись</h4><dl class="crew" id="s-crew">${w.crew.slice(0, lim).map(row).join("")}</dl>
           <div class="src">${w.crew.length > lim ? `<span id="s-crewwrap"><button class="lnk" type="button" id="s-crewmore">Все ${w.crew.length}</button> · </span>` : ""}<a href="${esc(w.src)}" target="_blank" rel="noopener">Discogs</a></div>`;
         box._crew = w.crew.map(row).join("");
@@ -772,6 +799,16 @@ textarea.field{min-height:90px;resize:vertical}
   $("s-info").addEventListener("click", e => {
     if (e.target.id === "s-txtmore") { $("s-txt").classList.remove("clamp"); e.target.hidden = true; $("s-txtsep").hidden = true; }
     if (e.target.id === "s-crewmore") { $("s-crew").innerHTML = $("s-info")._crew; $("s-crewwrap").remove(); }
+    const who = e.target.closest(".who");
+    if (who) {
+      const dd = who.parentElement.nextElementSibling, open_ = who.getAttribute("aria-expanded") === "true";
+      $("s-crew").querySelectorAll(".also").forEach(x => x.remove());
+      $("s-crew").querySelectorAll(".who").forEach(x => x.setAttribute("aria-expanded", "false"));
+      if (!open_) { dd.insertAdjacentHTML("afterend", alsoBox(who.dataset.pid, openId)); who.setAttribute("aria-expanded", "true"); }
+      return;
+    }
+    const alb = e.target.closest(".also [data-id]");
+    if (alb) open(+alb.dataset.id);
   });
   function close(){
     openId = null;

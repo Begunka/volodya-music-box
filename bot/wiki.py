@@ -251,13 +251,14 @@ def discogs_release(artist, title):
     return None
 
 
-def credits_for(artist, title):
-    if not DISCOGS_TOKEN:
-        return None
-    rid = first_found(discogs_release, artist, title)
-    if not rid:
-        return None
-    rel = dg(f"releases/{rid}")
+def canon_name(c):
+    """Имя в базе Discogs без номера тёзки: «John Smith (3)» → «John Smith»."""
+    return re.sub(r"\s*\(\d+\)$", "", (c.get("name") or "").rstrip("*")).strip()
+
+
+def crew_from_release(rel, rid):
+    """Состав релиза: [[имя как на релизе (ANV), роли, discogs id], ...].
+    Люди сводятся по id: у одного человека на релизе бывают разные написания."""
     people = {}
     entries = list(rel.get("extraartists", []))
     for t in rel.get("tracklist", []):
@@ -267,21 +268,88 @@ def credits_for(artist, title):
         parts = [x for x in re.split(r",(?![^\[]*\])", role) if x.strip() and not SKIP_ROLES.search(x)]
         if not name or not parts:
             continue
-        roles = people.setdefault(name, [])
+        pid = c.get("id") or 0
+        p = people.setdefault(pid or "n:" + name, {"name": name, "id": pid, "roles": []})
         for part in parts:
             r = "бэк-вокал" if re.search(r"vocals?\s*\[backing", part, re.I) else ru_role(part)
-            if r and r not in roles:
-                roles.append(r)
+            if r and r not in p["roles"]:
+                p["roles"].append(r)
     if not people:
         return None
     # сначала музыканты (у кого больше инструментов — выше), потом продюсеры и звукорежиссёры
     prod_ru = ("продюсер", "сопродюсер", "запись", "звукорежиссёр", "сведение", "аранжировка", "дирижёр")
 
-    def key(item):
-        play = [r for r in item[1] if r not in prod_ru and not PROD_ROLES.search(r)]
+    def key(p):
+        play = [r for r in p["roles"] if r not in prod_ru and not PROD_ROLES.search(r)]
         return (not play, -len(play))
-    items = sorted(people.items(), key=key)
-    return {"crew": [[n, ", ".join(r[:4])] for n, r in items[:30]], "src": f"https://www.discogs.com/release/{rid}"}
+    items = sorted(people.values(), key=key)
+    crew = [[p["name"], ", ".join(p["roles"][:4])] + ([p["id"]] if p["id"] else []) for p in items[:30]]
+    names = {c["id"]: canon_name(c) for c in entries if c.get("id")}
+    return {"crew": crew, "src": f"https://www.discogs.com/release/{rid}", "_names": names}
+
+
+def credits_for(artist, title):
+    if not DISCOGS_TOKEN:
+        return None
+    rid = first_found(discogs_release, artist, title)
+    if not rid:
+        return None
+    return crew_from_release(dg(f"releases/{rid}"), rid)
+
+
+# ---------- люди в нескольких альбомах ----------
+# wiki/people.json: {"discogs id": ["Имя", [[номер альбома, "роль"], ...]]} — только те,
+# кто есть в составе хотя бы двух альбомов архива. Карточка подчёркивает их имена.
+PEOPLE = WIKI / "people.json"
+NAMES = WIKI / "names.json"      # discogs id → имя в базе (для заголовка в окне «где ещё»)
+
+
+def has_ids(info):
+    return all(len(r) > 2 for r in info.get("crew", []))
+
+
+def backfill_ids(packs, deadline, names):
+    """Старые составы без discogs id: перечитываем тот же релиз (номер есть в src)."""
+    n = 0
+    for k in sorted(packs):
+        for aid, info in packs[k].items():
+            if not info.get("crew") or has_ids(info):
+                continue
+            m = re.search(r"/release/(\d+)", info.get("src", ""))
+            if not m:
+                continue
+            if time.time() > deadline:
+                return n
+            try:
+                c = crew_from_release(dg(f"releases/{m.group(1)}"), m.group(1))
+            except Exception as e:
+                print(f"  состав {aid}: {e}")
+                continue
+            if c:
+                names.update({str(i): v for i, v in c.pop("_names").items()})
+                info.update(c)
+                n += 1
+    return n
+
+
+def build_people(packs, albums, names):
+    known = {a["id"] for a in albums}
+    seen = {}
+    for p in packs.values():
+        for aid, info in p.items():
+            if int(aid) not in known:
+                continue
+            for row in info.get("crew", []):
+                if len(row) > 2:
+                    seen.setdefault(str(row[2]), {})[int(aid)] = (row[0], row[1])
+    out = {}
+    for pid, alb in seen.items():
+        if len(alb) < 2:
+            continue
+        first = min(alb, key=lambda a: a)
+        out[pid] = [names.get(pid) or alb[first][0], [[a, alb[a][1]] for a in sorted(alb)]]
+    PEOPLE.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return len(out)
 
 
 # ---------- перевод английских текстов ----------
@@ -380,6 +448,7 @@ def main():
         # «не нашлось» (там время проверки) перепроверяем раз в месяц
         return st is None or (isinstance(st, (int, float)) and now - st > RETRY_DAYS * 86400)
 
+    names = load(NAMES, {})
     todo = [a for a in albums if a.get("artist") and not a["title"].startswith("http") and due(a)]
     print(f"К проверке: {len(todo)}")
     done = found = 0
@@ -398,6 +467,7 @@ def main():
         if w:
             info.update(w)
         if c:
+            names.update({str(i): v for i, v in c.pop("_names").items()})
             info.update(c)
         p = pack(a["id"] // PACK)
         if info:
@@ -411,12 +481,20 @@ def main():
         print(f"{'+' if info else '-'} {'W' + w['lang'] if w else '  '} {'C' + str(len(c['crew'])) if c else '  '}  {artist} — {title}")
         if done % 20 == 0:
             save(packs, state)
+    # переводы и подсветка людей работают по всем пакам
+    for f in WIKI.glob("pack-*.json"):
+        pack(int(f.stem.split("-")[1]))
+    if DISCOGS_TOKEN:
+        print(f"Составы с discogs id дополнены: {backfill_ids(packs, deadline, names)}")
     save(packs, state)
+    NAMES.write_text(json.dumps(names, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # переводы: применяем ко всем пакам (и докидываем машинный перевод новым английским текстам)
     for f in WIKI.glob("pack-*.json"):
         pack(int(f.stem.split("-")[1]))
     translate_all(packs)
     save(packs, state)
+    left = sum(1 for p in packs.values() for i in p.values() if i.get("crew") and not has_ids(i))
+    print(f"Людей больше чем в одном альбоме: {build_people(packs, albums, names)}; составов без id: {left}")
     print(f"Готово: проверено {done}, со справкой {found}. Всего со справкой: {sum(1 for v in state.values() if v == 'ok')}")
 
 
