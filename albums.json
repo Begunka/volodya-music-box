@@ -15712,5 +15712,30 @@
   "genre_src": "discogs",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "The Ghost~Pop Tape",
+  "artist": "Devon Hendryx",
+  "date": "2013-10-22",
+  "tracks": 39,
+  "year": "2013",
+  "title_full": "The Ghost~Pop Tape (Remastered + Original)",
+  "id": 760,
+  "added": "2026-12-04T07:43:43",
+  "genres": [
+   "Electronic",
+   "Hip Hop",
+   "Pop"
+  ],
+  "styles": [
+   "Cloud Rap",
+   "Hypnagogic pop",
+   "Ambient",
+   "Experimental",
+   "Alt-Pop"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
