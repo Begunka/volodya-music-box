@@ -1,9 +1,18 @@
 {
+ "152": {"genres": ["Rock", "Jazz"], "styles": ["Prog Rock", "Jazz-Rock"]},
+ "257": {"genres": ["Stage & Screen", "Electronic"], "styles": ["Soundtrack", "Video Game Music", "Ambient"]},
+ "285": {"genres": ["Pop", "Folk, World, & Country"], "styles": ["Vocal", "Beat"]},
  "306": {"genres": ["Rock", "Folk, World, & Country"], "styles": ["Surf", "Beat"]},
+ "328": {"genres": ["Rock"], "styles": ["Prog Rock", "Psychedelic Rock"]},
+ "345": {"genres": ["Electronic"], "styles": ["Ambient", "New Age"]},
+ "372": {"genres": ["Electronic", "Pop"], "styles": ["Synth-pop", "New Wave"]},
+ "387": {"genres": ["Pop"], "styles": ["City Pop", "J-pop"]},
+ "445": {"genres": ["Electronic"], "styles": ["Ambient", "Experimental"]},
  "558": {"genres": ["Jazz"], "styles": ["Big Band"]},
  "573": {"genres": ["Classical"], "styles": ["Romantic"]},
  "578": {"genres": ["Stage & Screen"], "styles": ["Soundtrack", "Video Game Music"]},
  "615": {"genres": ["Jazz", "Rock"], "styles": ["Jazz-Rock", "Fusion"]},
  "631": {"genres": ["Rock", "Pop"], "styles": ["Art Rock", "Pop Rock"]},
+ "638": {"genres": ["Rock", "Folk, World, & Country"], "styles": ["Psychedelic Rock"]},
  "655": {"genres": ["Rock", "Folk, World, & Country"], "styles": ["Surf", "Beat"]}
 }

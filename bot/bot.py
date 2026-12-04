@@ -38,6 +38,7 @@ from parser import parse_post, is_track_post, looks_almost_like_album, album_key
 from enrich import enrich  # noqa: E402
 from genres import fill_genres, needs_genres, WEAK  # noqa: E402
 from dates import day_for, signature as dates_signature  # noqa: E402
+from quality import norm_tags, apply_fixes, signature as quality_signature  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE = ROOT / "albums.json"        # полный архив
@@ -226,6 +227,13 @@ def export_site_data(albums):
     out = []
     for a in albums:
         d = {k: a[k] for k in SITE_FIELDS if a.get(k) not in (None, "", [])}
+        # одна нормализация жанров/стилей для сайта (bot/quality.py): без дублей «Hip Hop» жанр+стиль
+        g, st = norm_tags(a.get("genres"), a.get("styles"))
+        for k, v in (("genres", g), ("styles", st)):
+            if v:
+                d[k] = v
+            else:
+                d.pop(k, None)
         c = counts.get(str(a["id"]))
         if c:
             d["likes"], d["dislikes"] = c
@@ -254,7 +262,8 @@ class Archive:
             self.by_key[album_key(a.get("artist"), a.get("title"))] = a
             if a.get("title_full"):
                 self.by_key.setdefault(album_key(a.get("artist"), a["title_full"]), a)
-        self.changed = False
+        # ручные поправки годов/жанров и голосование по году (bot/quality.py) — сразу в архив
+        self.changed = apply_fixes(self.albums)
 
     def find(self, parsed):
         # 1) по исполнителю и названию
@@ -838,7 +847,7 @@ class Bot:
                 if n == 0:
                     break
         # dates.json обновил workflow dates.yml (или поправили dates_fix.json) — пересобрать data.json
-        sig = dates_signature()
+        sig = dates_signature() + quality_signature()
         if self.state.get("dates_sig") != sig:
             self.archive.changed = True
             self.archive.save()

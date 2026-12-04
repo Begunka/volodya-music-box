@@ -182,15 +182,76 @@ def wiki_for(artist, title, aid=None):
     return None
 
 
+# ---------- статья об исполнителе (когда об альбоме статьи нет) ----------
+
+def artist_pages(artist):
+    """{'ru': …, 'en': …} — статьи об исполнителе через MusicBrainz → Wikidata. Только точное совпадение имени."""
+    name = first_artist(artist)
+    data = mb("artist/?fmt=json&limit=3&query=" + urllib.parse.quote(f'artist:"{name}"'))
+    for ar in data.get("artists", []):
+        if similar(ar.get("name"), name) < 0.9 and not any(similar(x.get("name"), name) >= 0.9 for x in ar.get("aliases", [])):
+            continue
+        for r in mb(f"artist/{ar['id']}?fmt=json&inc=url-rels").get("relations", []):
+            if r.get("type") == "wikidata":
+                qid = (r.get("url") or {}).get("resource", "").rstrip("/").rsplit("/", 1)[-1]
+                pace("wp", 0.2)
+                ent = get_json("https://www.wikidata.org/w/api.php?format=json&action=wbgetentities&props=sitelinks&ids=" + qid)
+                links = ent.get("entities", {}).get(qid, {}).get("sitelinks", {})
+                return {lang: links[lang + "wiki"]["title"] for lang in ("ru", "en") if lang + "wiki" in links}
+        return {}
+    return {}
+
+
+def artist_wiki(artist, cache):
+    key = norm(first_artist(artist))
+    if key in cache:
+        return cache[key]
+    res = None
+    pages = artist_pages(artist)
+    for lang in ("ru", "en"):
+        if lang in pages:
+            text, real = intro(lang, pages[lang])
+            if text and len(text) > 80:
+                res = {"lang": lang, "text": shorten(text), "about": "artist",
+                       "url": f"https://{lang}.wikipedia.org/wiki/" + urllib.parse.quote(real.replace(" ", "_"))}
+                break
+    cache[key] = res
+    return res
+
+
 # ---------- состав из Discogs ----------
 
 SKIP_ROLES = re.compile(r"lacquer|master|design|photo|artwork|art direction|liner|layout|lettering|copyright|phonograph|"
                         r"management|coordinat|executive|a&r|legal|booklet|cover|illustrat|typograph|graphic|transfer|"
                         r"remaster|restor|licens|manufactur|distribut|publish|translat|notes|compiled|pressed|edited by|"
                         r"other|sleeve|painting|logo|concept|tape op|supervis|contractor|written|composed|lyrics|music by|songwriter|"
-                        r"words by|adapted|libretto|text by", re.I)
+                        r"words by|adapted|libretto|text by|technician|^\s*crew|booking|lighting|creative director|public relations|"
+                        r"promotion|research|product manager|make-up|hair|tour manager|stage manager|advisor|plated|"
+                        r"drawing|luthier|post production|transcription|road|catering|security|merchandis|art by|styling|project manager|editor|cgi|equipment|film director", re.I)
 PROD_ROLES = re.compile(r"produc|engineer|recorded|mixed|mixing|arranged|conduct|orchestrat", re.I)
-RU_ROLE = [("Slide Guitar", "слайд-гитара"), ("Steel Guitar", "стил-гитара"), ("12-String", "12-струнная гитара"),
+RU_ROLE = [("Musician", "музыкант"), ("Guest", "гость"), ("Backing Band", "аккомпанирующий состав"), ("Band", "группа"),
+           ("Soloist", "солист"), ("Ensemble", "ансамбль"), ("Speech", "речь"), ("Narrator", "рассказчик"),
+           ("Sounds", "звуки"), ("Noises", "шумы"), ("Synth", "синтезатор"), ("Sequenced By", "секвенсор"),
+           ("Remix", "ремикс"), ("Loops", "лупы"), ("Samples", "сэмплы"), ("Computer", "компьютер"),
+           ("Objects", "предметы"), ("Field Recording", "полевые записи"), ("Audio Generator", "генератор"),
+           ("Music Director", "музыкальный руководитель"), ("Musical Assistance", "помощь"),
+           ("Recorder", "блокфлейта"), ("Alto Recorder", "альтовая блокфлейта"), ("Tabla", "табла"), ("Harmonium", "фисгармония"),
+           ("Cowbell", "коровий колокольчик"), ("Timbales", "тимбалес"), ("English Horn", "английский рожок"), ("Horn", "валторна"),
+           ("Balalaika", "балалайка"), ("Cornet", "корнет"), ("Lute", "лютня"), ("Kalimba", "калимба"), ("Bouzouki", "бузуки"),
+           ("Shaker", "шейкер"), ("Dulcimer", "цимбалы"), ("Cymbal", "тарелки"), ("Goblet Drum", "дарбука"), ("Drum", "барабан"),
+           ("Tambura", "тампура"), ("Crumhorn", "крумхорн"), ("Fiddle", "скрипка"), ("Oud", "уд"), ("Wind", "духовые"),
+           ("Mandola", "мандола"), ("Shakuhachi", "сякухати"), ("Hurdy Gurdy", "колёсная лира"), ("Bagpipes", "волынка"),
+           ("Vielle", "виела"), ("Bombarde", "бомбарда"), ("Shawm", "шалмей"), ("Cittern", "цистра"), ("Melodica", "мелодика"),
+           ("Singing Bowls", "поющие чаши"), ("Biwa", "бива"), ("Sho", "сё"), ("Concertina", "концертина"), ("Dulcitone", "дульситон"),
+           ("Spinet", "спинет"), ("Santoor", "сантур"), ("Violone", "виолоне"), ("Pedalboard", "педалборд"),
+           ("Finger Snaps", "щелчки пальцами"), ("Rebab", "ребаб"), ("Wood Block", "вуд-блок"), ("Maracas", "маракасы"),
+           ("Theorbo", "теорба"), ("Tenor Viol", "теноровая виола"), ("Chimes", "колокольчики"), ("Claves", "клавесы"),
+           ("Triangle", "треугольник"), ("Bass Drum", "большой барабан"), ("Post Production", "постпродакшн"), ("Whistling", "свист"), ("Ocarina", "окарина"),
+           ("Zither", "цитра"), ("Didgeridoo", "диджериду"), ("Shamisen", "сямисэн"), ("Sarod", "сарод"),
+           ("Ondes Martenot", "волны Мартено"), ("Cor Anglais", "английский рожок"), ("Quena", "кена"), ("Charango", "чаранго"),
+           ("Gamelan", "гамелан"), ("Tom Tom", "том-том"), ("Siren", "сирена"), ("Solo Vocal", "вокал"), ("Read By", "чтец"),
+           ("Sequencer", "секвенсор"), ("Viol", "виола"),
+           ("Slide Guitar", "слайд-гитара"), ("Steel Guitar", "стил-гитара"), ("12-String", "12-струнная гитара"),
            ("Drum Machine", "драм-машина"), ("Drum Programming", "программирование ударных"), ("Brass", "духовые"),
            ("Horns", "духовые"), ("Woodwind", "деревянные духовые"), ("Reeds", "язычковые"), ("Gong", "гонг"),
            ("Celesta", "челеста"), ("Timpani", "литавры"), ("Bells", "колокола"), ("Handclaps", "хлопки"),
@@ -219,13 +280,16 @@ RU_ROLE = [("Slide Guitar", "слайд-гитара"), ("Steel Guitar", "сти
            ("Featuring", "при участии"), ("Performer", "исполнитель"), ("Instruments", "инструменты"), ("Whistle", "свист")]
 
 
+EXACT_ONLY = {"Sho", "Oud", "Wind", "Drum", "Horn", "Band", "Guest", "Synth"}   # «Sho» не должно ловить «Shouts»
+
+
 def ru_role(role):
     role = re.sub(r"\s*\[[^\]]*\]", "", role).strip()
     for en, ru in RU_ROLE:
         if role.lower() == en.lower():
             return ru
     for en, ru in RU_ROLE:
-        if en.lower() in role.lower():
+        if en not in EXACT_ONLY and en.lower() in role.lower():
             return ru
     return role.lower()
 
@@ -234,7 +298,19 @@ def clean_name(c):
     return re.sub(r"\s*\(\d+\)$", "", (c.get("anv") or c.get("name") or "").rstrip("*")).strip()
 
 
-def discogs_release(artist, title):
+def original_release(master_id, year):
+    """Самое раннее издание мастера в год первого выхода — состав оригинала, а не ремастера с бонусами.
+    Нет такого — основное издание мастера."""
+    if year:
+        vs = dg(f"masters/{master_id}/versions?" + urllib.parse.urlencode(
+            {"sort": "released", "sort_order": "asc", "per_page": 25}))
+        for v in vs.get("versions", []):
+            if str(v.get("released") or "")[:4] == str(year) and "Unofficial" not in str(v.get("format") or ""):
+                return v["id"]
+    return dg(f"masters/{master_id}").get("main_release")
+
+
+def discogs_release(artist, title, year=None):
     for kind in ("master", "release"):
         data = dg("database/search?" + urllib.parse.urlencode(
             {"type": kind, "artist": first_artist(artist), "release_title": title, "per_page": 8}))
@@ -246,7 +322,7 @@ def discogs_release(artist, title):
                 best = (score, r["id"])
         if best:
             if kind == "master":
-                return dg(f"masters/{best[1]}").get("main_release")
+                return original_release(best[1], year)
             return best[1]
     return None
 
@@ -256,7 +332,7 @@ def canon_name(c):
     return re.sub(r"\s*\(\d+\)$", "", (c.get("name") or "").rstrip("*")).strip()
 
 
-def crew_from_release(rel, rid):
+def crew_from_release(rel, rid, year=None, tracks=None):
     """Состав релиза: [[имя как на релизе (ANV), роли, discogs id], ...].
     Люди сводятся по id: у одного человека на релизе бывают разные написания."""
     people = {}
@@ -285,16 +361,56 @@ def crew_from_release(rel, rid):
     items = sorted(people.values(), key=key)
     crew = [[p["name"], ", ".join(p["roles"][:4])] + ([p["id"]] if p["id"] else []) for p in items[:30]]
     names = {c["id"]: canon_name(c) for c in entries if c.get("id")}
-    return {"crew": crew, "src": f"https://www.discogs.com/release/{rid}", "_names": names}
+    out = {"crew": crew, "src": f"https://www.discogs.com/release/{rid}", "_names": names}
+    mark_release(out, rel, year, tracks)
+    return out
 
 
-def credits_for(artist, title):
+def credits_for(artist, title, year=None, tracks=None):
     if not DISCOGS_TOKEN:
         return None
-    rid = first_found(discogs_release, artist, title)
+    rid = first_found(lambda a, t: discogs_release(a, t, year), artist, title)
     if not rid:
         return None
-    return crew_from_release(dg(f"releases/{rid}"), rid)
+    return crew_from_release(dg(f"releases/{rid}"), rid, year, tracks)
+
+
+def mark_release(info, rel, year, tracks):
+    """Год и число треков релиза, с которого взят состав. late — это явно переиздание:
+    вышел позже первого выхода больше чем на год или в нём заметно больше треков (бонусы)."""
+    ry = rel.get("year") or 0
+    rn = sum(1 for t in rel.get("tracklist", []) if t.get("type_", "track") == "track")
+    info["ry"], info["rn"] = ry, rn
+    late = bool(year and ry and int(ry) > int(year) + 1) or bool(tracks and rn > int(tracks) + 3)
+    if late:
+        info["late"] = 1
+    else:
+        info.pop("late", None)
+
+
+def retranslate(packs):
+    """Роли, оставшиеся по-английски (словарь пополнили позже), — перевести; служебные — убрать. Без сети."""
+    n = 0
+    for p in packs.values():
+        for info in p.values():
+            crew = []
+            for row in info.get("crew", []):
+                parts = [x.strip() for x in row[1].split(",")]
+                new = []
+                for x in parts:
+                    if re.search(r"[a-z]", x):
+                        if SKIP_ROLES.search(x):
+                            continue
+                        x = ru_role(x)
+                    if x not in new:
+                        new.append(x)
+                if new != parts:
+                    n += 1
+                if new:
+                    crew.append([row[0], ", ".join(new)] + row[2:])
+            if "crew" in info:
+                info["crew"] = crew
+    return n
 
 
 # ---------- люди в нескольких альбомах ----------
@@ -308,25 +424,36 @@ def has_ids(info):
     return all(len(r) > 2 for r in info.get("crew", []))
 
 
-def backfill_ids(packs, deadline, names):
-    """Старые составы без discogs id: перечитываем тот же релиз (номер есть в src)."""
+def backfill_ids(packs, deadline, names, albums):
+    """Старые составы: без discogs id или без отметки релиза (ry). Перечитываем тот же релиз (номер в src);
+    если это позднее издание — берём самое раннее издание того же мастера в год первого выхода."""
+    by_id = {a["id"]: a for a in albums}
     n = 0
     for k in sorted(packs):
         for aid, info in packs[k].items():
-            if not info.get("crew") or has_ids(info):
+            if not info.get("crew") or (has_ids(info) and "ry" in info):
                 continue
             m = re.search(r"/release/(\d+)", info.get("src", ""))
+            a = by_id.get(int(aid)) or {}
             if not m:
                 continue
             if time.time() > deadline:
                 return n
+            year, tracks = a.get("year"), a.get("tracks")
             try:
-                c = crew_from_release(dg(f"releases/{m.group(1)}"), m.group(1))
+                rid = m.group(1)
+                rel = dg(f"releases/{rid}")
+                if year and int(rel.get("year") or 0) > int(year) + 1 and rel.get("master_id"):
+                    better = original_release(rel["master_id"], year)
+                    if better and str(better) != rid:
+                        rid, rel = str(better), dg(f"releases/{better}")
+                c = crew_from_release(rel, rid, year, tracks)
             except Exception as e:
                 print(f"  состав {aid}: {e}")
                 continue
             if c:
                 names.update({str(i): v for i, v in c.pop("_names").items()})
+                info.pop("late", None)
                 info.update(c)
                 n += 1
     return n
@@ -459,20 +586,24 @@ def main():
         artist, title = a["artist"], a["title"]
         try:
             w = wiki_for(artist, title, a["id"])
-            c = credits_for(artist, title)
+            c = credits_for(artist, title, a.get("year"), a.get("tracks"))
         except Exception as e:     # сеть: не запоминаем, попробуем в следующий раз
             print(f"  ошибка ({e}): {artist} — {title}")
             continue
         info = {}
+        old = pack(a["id"] // PACK).get(str(a["id"])) or {}
         if w:
             info.update(w)
+        elif old.get("about") == "artist":
+            # статьи об альбоме всё ещё нет — оставляем найденную статью об исполнителе
+            info.update({k: old[k] for k in ("lang", "text", "url", "about", "ru", "auto") if k in old})
         if c:
             names.update({str(i): v for i, v in c.pop("_names").items()})
             info.update(c)
         p = pack(a["id"] // PACK)
         if info:
             p[str(a["id"])] = info
-            state[str(a["id"])] = "ok"
+            state[str(a["id"])] = "ok" if w or c else int(time.time())
             found += 1
         else:
             p.pop(str(a["id"]), None)
@@ -481,21 +612,48 @@ def main():
         print(f"{'+' if info else '-'} {'W' + w['lang'] if w else '  '} {'C' + str(len(c['crew'])) if c else '  '}  {artist} — {title}")
         if done % 20 == 0:
             save(packs, state)
+    # статьи об альбоме нет — статья об исполнителе (раз в 30 дней на альбом, кэш по исполнителю)
+    acache, an = {}, 0
+    for a in albums:
+        if time.time() > deadline:
+            break
+        if not a.get("artist") or a["title"].startswith("http") or (only and a["id"] not in only):
+            continue
+        info = pack(a["id"] // PACK).get(str(a["id"])) or {}
+        st = state.get("a" + str(a["id"]))
+        if info.get("text") or (isinstance(st, (int, float)) and now - st < RETRY_DAYS * 86400):
+            continue
+        if not isinstance(state.get(str(a["id"])), (str, int, float)):
+            continue   # сам альбом ещё не проверяли
+        try:
+            w = artist_wiki(a["artist"], acache)
+        except Exception as e:
+            print(f"  об исполнителе ({e}): {a['artist']}")
+            continue
+        state["a" + str(a["id"])] = int(time.time())
+        if w:
+            info.update(w)
+            pack(a["id"] // PACK)[str(a["id"])] = info
+            an += 1
+    print(f"Справка об исполнителе добавлена: {an}")
     # переводы и подсветка людей работают по всем пакам
     for f in WIKI.glob("pack-*.json"):
         pack(int(f.stem.split("-")[1]))
     if DISCOGS_TOKEN:
-        print(f"Составы с discogs id дополнены: {backfill_ids(packs, deadline, names)}")
+        print(f"Составы с discogs id дополнены: {backfill_ids(packs, deadline, names, albums)}")
     save(packs, state)
     NAMES.write_text(json.dumps(names, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # переводы: применяем ко всем пакам (и докидываем машинный перевод новым английским текстам)
     for f in WIKI.glob("pack-*.json"):
         pack(int(f.stem.split("-")[1]))
     translate_all(packs)
+    print(f"Роли переведены заново: {retranslate(packs)}")
     save(packs, state)
-    left = sum(1 for p in packs.values() for i in p.values() if i.get("crew") and not has_ids(i))
+    left = sum(1 for p in packs.values() for i in p.values() if i.get("crew") and not (has_ids(i) and "ry" in i))
+    late = sum(1 for p in packs.values() for i in p.values() if i.get("late"))
+    print(f"Состав с переиздания (late): {late}")
     print(f"Людей больше чем в одном альбоме: {build_people(packs, albums, names)}; составов без id: {left}")
-    print(f"Готово: проверено {done}, со справкой {found}. Всего со справкой: {sum(1 for v in state.values() if v == 'ok')}")
+    print(f"Готово: проверено {done}, со справкой {found}. Всего со справкой: {sum(1 for k, v in state.items() if v == 'ok' and k.isdigit())}")
 
 
 def save(packs, state):
