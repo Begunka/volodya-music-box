@@ -569,7 +569,7 @@
   "artist": "Frank Zappa",
   "date": "2012-12-18",
   "tracks": 5,
-  "year": "1973",
+  "year": "1972",
   "id": 28,
   "added": "2026-04-18T19:37:09",
   "genres": [
@@ -585,14 +585,15 @@
   "reissue_year": "2012",
   "year_checked": true,
   "post_url": "https://t.me/volodyamusicbox/321",
-  "cover_ext": "webp"
+  "cover_ext": "webp",
+  "year_src": "manual"
  },
  {
   "title": "Freak Show",
   "artist": "Silverchair",
   "date": "1996-02-03",
   "tracks": 13,
-  "year": "1996",
+  "year": "1997",
   "id": 29,
   "added": "2026-04-18T19:37:09",
   "year_checked": true,
@@ -603,7 +604,8 @@
    "Alternative Rock",
    "Grunge"
   ],
-  "cover_ext": "webp"
+  "cover_ext": "webp",
+  "year_src": "vote"
  },
  {
   "title": "Long Season",
@@ -1190,7 +1192,7 @@
   "artist": "Utopia",
   "date": "1992-04-10",
   "tracks": 10,
-  "year": "1980",
+  "year": "1979",
   "id": 57,
   "added": "2026-04-18T19:37:10",
   "reissue_year": "1992",
@@ -1203,7 +1205,8 @@
    "Prog Rock"
   ],
   "post_url": "https://t.me/volodyamusicbox/465",
-  "cover_ext": "webp"
+  "cover_ext": "webp",
+  "year_src": "vote"
  },
  {
   "title": "Not Available",
@@ -1685,7 +1688,7 @@
   "artist": "Jimi Hendrix",
   "date": "2010-01-01",
   "tracks": 17,
-  "year": "1982",
+  "year": "1967",
   "id": 81,
   "added": "2026-04-18T19:37:10",
   "reissue_year": "2010",
@@ -1697,7 +1700,8 @@
    "Classic Rock"
   ],
   "post_url": "https://t.me/volodyamusicbox/676",
-  "cover_ext": "webp"
+  "cover_ext": "webp",
+  "year_src": "vote"
  },
  {
   "title": "Electric Ladyland",
@@ -1883,7 +1887,7 @@
   "artist": "Todd Rundgren",
   "date": "2011-10-31",
   "tracks": 10,
-  "year": "2011",
+  "year": "1995",
   "id": 91,
   "added": "2026-04-18T19:37:16",
   "genres": [
@@ -1895,7 +1899,9 @@
   ],
   "year_checked": true,
   "post_url": "https://t.me/volodyamusicbox/772",
-  "cover_ext": "webp"
+  "cover_ext": "webp",
+  "reissue_year": "2011",
+  "year_src": "vote"
  },
  {
   "title": "The Ever Popular Tortured Artist Effect",
@@ -2920,7 +2926,7 @@
   "artist": "12 Rods",
   "date": "1998-07-28",
   "tracks": 12,
-  "year": "1998",
+  "year": "2000",
   "id": 142,
   "added": "2026-04-18T19:37:16",
   "genres": [
@@ -2932,7 +2938,8 @@
   ],
   "year_checked": true,
   "post_url": "https://t.me/volodyamusicbox/1314",
-  "cover_ext": "webp"
+  "cover_ext": "webp",
+  "year_src": "vote"
  },
  {
   "title": "One Long Year",
@@ -3132,15 +3139,14 @@
   "year_tried": 1794849502,
   "disco_v": 2,
   "genres": [
-   "Jazz",
    "Rock",
-   "Blues"
+   "Jazz"
   ],
   "styles": [
-   "Blues Rock",
-   "Neofolk"
+   "Prog Rock",
+   "Jazz-Rock"
   ],
-  "genre_src": "artist",
+  "genre_src": "manual",
   "genre_tried": 1794828076
  },
  {
@@ -4056,7 +4062,7 @@
   "artist": "Dälek",
   "date": "2018-01-01",
   "tracks": 10,
-  "year": "2004",
+  "year": "2005",
   "id": 198,
   "added": "2026-04-18T19:37:41",
   "genres": [
@@ -4071,7 +4077,8 @@
   "reissue_year": "2018",
   "year_checked": true,
   "post_url": "https://t.me/volodyamusicbox/1804",
-  "cover_ext": "webp"
+  "cover_ext": "webp",
+  "year_src": "vote"
  },
  {
   "title": "Magicians Hat",
@@ -5291,17 +5298,15 @@
   "year_checked": true,
   "cover_ext": "webp",
   "genres": [
-   "Electronic",
-   "Folk, World, & Country",
-   "Jazz"
+   "Stage & Screen",
+   "Electronic"
   ],
   "styles": [
-   "Ambient",
-   "Ballad",
-   "Chillout",
-   "Contemporary"
+   "Soundtrack",
+   "Video Game Music",
+   "Ambient"
   ],
-  "genre_src": "mb",
+  "genre_src": "manual",
   "genre_tried": 1794767955
  },
  {
@@ -5864,16 +5869,14 @@
   "year_tried": 1794848964,
   "disco_v": 2,
   "genres": [
-   "Rock",
-   "Latin",
-   "Pop"
+   "Pop",
+   "Folk, World, & Country"
   ],
   "styles": [
    "Vocal",
-   "Schlager",
    "Beat"
   ],
-  "genre_src": "artist",
+  "genre_src": "manual",
   "genre_tried": 1794827728
  },
  {
@@ -6793,13 +6796,13 @@
   "post_url": "https://t.me/volodyamusicbox/3319",
   "cover_ext": "webp",
   "genres": [
-   "Pop"
+   "Rock"
   ],
   "styles": [
    "Prog Rock",
    "Psychedelic Rock"
   ],
-  "genre_src": "deezer",
+  "genre_src": "manual",
   "genre_tried": 1794767592
  },
  {
@@ -7153,12 +7156,13 @@
   "post_url": "https://t.me/volodyamusicbox/3481",
   "cover_ext": "webp",
   "genres": [
-   "Pop"
+   "Electronic"
   ],
   "styles": [
-   "Soundtrack"
+   "Ambient",
+   "New Age"
   ],
-  "genre_src": "deezer",
+  "genre_src": "manual",
   "genre_tried": 1794767426
  },
  {
@@ -7209,7 +7213,7 @@
   "artist": "Haruomi Hosono",
   "date": "1978",
   "tracks": 10,
-  "year": "1978",
+  "year": "1982",
   "id": 348,
   "added": "2026-05-13T19:08:25",
   "genres": [
@@ -7221,7 +7225,8 @@
   ],
   "year_checked": true,
   "post_url": "https://t.me/volodyamusicbox/3528",
-  "cover_ext": "webp"
+  "cover_ext": "webp",
+  "year_src": "manual"
  },
  {
   "title": "Exuma II",
@@ -7704,13 +7709,13 @@
   "year_tried": 1794848497,
   "genres": [
    "Electronic",
-   "Latin"
+   "Pop"
   ],
   "styles": [
    "Synth-pop",
-   "J-pop"
+   "New Wave"
   ],
-  "genre_src": "artist",
+  "genre_src": "manual",
   "genre_tried": 1794767234,
   "disco_v": 2
  },
@@ -8017,13 +8022,13 @@
   "cover_ext": "webp",
   "year_checked": true,
   "genres": [
-   "Folk, World, & Country"
+   "Pop"
   ],
   "styles": [
    "City Pop",
    "J-pop"
   ],
-  "genre_src": "deezer",
+  "genre_src": "manual",
   "genre_tried": 1794767055
  },
  {
@@ -9030,7 +9035,7 @@
   "artist": "Prefab Sprout",
   "date": "2019-02-01",
   "tracks": 9,
-  "year": "2019",
+  "year": "2003",
   "id": 436,
   "added": "2026-06-29T02:38:15",
   "genres": [
@@ -9043,7 +9048,9 @@
   ],
   "year_checked": true,
   "post_url": "https://t.me/volodyamusicbox/4426",
-  "cover_ext": "webp"
+  "cover_ext": "webp",
+  "reissue_year": "2019",
+  "year_src": "vote"
  },
  {
   "title": "White Trails",
@@ -9231,13 +9238,13 @@
   "cover_ext": "webp",
   "year_tried": 1794848234,
   "genres": [
-   "Pop"
+   "Electronic"
   ],
   "styles": [
    "Ambient",
    "Experimental"
   ],
-  "genre_src": "artist",
+  "genre_src": "manual",
   "genre_tried": 1794766872,
   "disco_v": 2,
   "year_suspect": "1983"
@@ -12340,7 +12347,7 @@
   "artist": "Julee Cruise",
   "date": "1970-01-01",
   "tracks": 10,
-  "year": "1970",
+  "year": "1989",
   "id": 597,
   "added": "2026-10-18T02:10:36",
   "genres": [
@@ -12353,7 +12360,8 @@
    "Contemporary Jazz"
   ],
   "year_checked": true,
-  "cover_ext": "webp"
+  "cover_ext": "webp",
+  "year_src": "vote"
  },
  {
   "title": "Descent Into the Maelstrom",
@@ -13191,12 +13199,13 @@
   "post_url": "https://t.me/volodyamusicbox/4707",
   "year_tried": 1794846435,
   "genres": [
-   "Classical"
+   "Rock",
+   "Folk, World, & Country"
   ],
   "styles": [
-   "Psychedelic"
+   "Psychedelic Rock"
   ],
-  "genre_src": "artist",
+  "genre_src": "manual",
   "genre_tried": 1794765975,
   "disco_v": 2
  },
@@ -13776,7 +13785,7 @@
   "artist": "Ugly Duckling",
   "date": "2011-04-12",
   "tracks": 13,
-  "year": "2005",
+  "year": "2006",
   "id": 670,
   "added": "2026-01-08T19:33:30",
   "genres": [
@@ -13788,7 +13797,8 @@
   "reissue_year": "2011",
   "year_checked": true,
   "cover_ext": "webp",
-  "post_url": "https://t.me/volodyamusicbox/656"
+  "post_url": "https://t.me/volodyamusicbox/656",
+  "year_src": "vote"
  },
  {
   "title": "TROUT MASK REPLICA",
@@ -14426,7 +14436,7 @@
   "artist": "The Beatles",
   "date": "2015-12-24",
   "tracks": 13,
-  "year": "1966",
+  "year": "1969",
   "title_full": "Yellow Submarine (Remastered)",
   "id": 702,
   "added": "2026-11-18T02:16:11",
@@ -14443,7 +14453,8 @@
   "reissue_year": "2015",
   "year_checked": true,
   "cover_ext": "webp",
-  "post_url": "https://t.me/volodyamusicbox/6411"
+  "post_url": "https://t.me/volodyamusicbox/6411",
+  "year_src": "vote"
  },
  {
   "title": "Looking For A Day In The Night",
