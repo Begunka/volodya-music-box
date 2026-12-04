@@ -80,7 +80,10 @@ def get(url):
     for i in range(4):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
-                return r.read().decode("utf-8", "replace")
+                body = r.read().decode("utf-8", "replace")
+                if "?before=" not in url:
+                    print(f"  лента: {r.status} {r.geturl()} {len(body)} байт, data-post: {body.count('data-post=')}")
+                return body
         except Exception as e:
             print(f"  {url}: {e}, повтор")
             time.sleep(5 * (i + 1))
