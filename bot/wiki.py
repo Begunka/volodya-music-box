@@ -435,7 +435,8 @@ def backfill_ids(packs, deadline, names, albums):
             y = str(a.get("year") or "")
             # год альбома поправили (голосование, years_fix) — релиз теперь поздний, а пометки нет: перевыбрать
             stale = y.isdigit() and int(info.get("ry") or 0) > int(y) + 1 and not info.get("late")
-            if not info.get("crew") or (has_ids(info) and "ry" in info and not stale):
+            # ry ставится вместе с id; у людей без страницы в Discogs id нет вовсе — их не перечитываем
+            if not info.get("crew") or ("ry" in info and not stale):
                 continue
             m = re.search(r"/release/(\d+)", info.get("src", ""))
             if not m:
@@ -652,10 +653,10 @@ def main():
     translate_all(packs)
     print(f"Роли переведены заново: {retranslate(packs)}")
     save(packs, state)
-    left = sum(1 for p in packs.values() for i in p.values() if i.get("crew") and not (has_ids(i) and "ry" in i))
+    left = sum(1 for p in packs.values() for i in p.values() if i.get("crew") and "ry" not in i)
     late = sum(1 for p in packs.values() for i in p.values() if i.get("late"))
     print(f"Состав с переиздания (late): {late}")
-    print(f"Людей больше чем в одном альбоме: {build_people(packs, albums, names)}; составов без id: {left}")
+    print(f"Людей больше чем в одном альбоме: {build_people(packs, albums, names)}; составов без отметки релиза: {left}")
     print(f"Готово: проверено {done}, со справкой {found}. Всего со справкой: {sum(1 for k, v in state.items() if v == 'ok' and k.isdigit())}")
 
 
