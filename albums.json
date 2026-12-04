@@ -15737,5 +15737,25 @@
   "genre_src": "discogs",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "An Unknown Spring",
+  "artist": "Louis Philippe",
+  "date": "2007-09-01",
+  "tracks": 16,
+  "year": "2007",
+  "id": 761,
+  "added": "2026-12-04T07:51:16",
+  "genres": [
+   "Pop"
+  ],
+  "styles": [
+   "Baroque Pop",
+   "Vocal"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/6850"
  }
 ]
