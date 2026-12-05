@@ -15836,5 +15836,25 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/6893"
+ },
+ {
+  "title": "God Bless Tiny Tim",
+  "artist": "Tiny Tim",
+  "date": "2005-02-08",
+  "tracks": 15,
+  "year": "1968",
+  "id": 765,
+  "added": "2026-12-05T20:41:04",
+  "genres": [
+   "Pop"
+  ],
+  "styles": [
+   "Baroque Pop",
+   "Psychedelic"
+  ],
+  "genre_src": "discogs",
+  "reissue_year": "2005",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
