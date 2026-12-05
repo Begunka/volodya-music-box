@@ -15768,5 +15768,30 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/6850"
+ },
+ {
+  "title": "Aquatint",
+  "artist": "Testbild!",
+  "date": "01-01-2009",
+  "tracks": 20,
+  "duration": "1hr 8min",
+  "genre": "Jazz, Pop",
+  "label": "Friendly Noise",
+  "year": "2009",
+  "listen_url": "https://www.deezer.com/album/116264112",
+  "id": 762,
+  "added": "2026-12-05T10:55:36",
+  "genres": [
+   "Jazz",
+   "Non-Music",
+   "Pop"
+  ],
+  "styles": [
+   "Field Recording",
+   "Contemporary Jazz"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
