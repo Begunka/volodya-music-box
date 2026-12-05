@@ -15803,15 +15803,16 @@
   "year": "2026",
   "id": 763,
   "added": "2026-12-05T14:51:22",
+  "cover_ext": "webp",
+  "year_tried": 1796482314,
+  "disco_v": 2,
   "genres": [
    "Electronic"
   ],
   "styles": [
    "Breakbeat"
   ],
-  "genre_src": "artist",
-  "cover_ext": "webp",
-  "year_tried": 1796482314,
-  "disco_v": 2
+  "genre_src": "itunes",
+  "genre_tried": 1796482458
  }
 ]
