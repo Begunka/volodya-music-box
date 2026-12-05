@@ -15856,5 +15856,25 @@
   "reissue_year": "2005",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "Chelsea Girl",
+  "artist": "Nico",
+  "date": "1967-01-01",
+  "tracks": 10,
+  "year": "1967",
+  "id": 766,
+  "added": "2026-12-05T20:42:39",
+  "genres": [
+   "Rock",
+   "Pop"
+  ],
+  "styles": [
+   "Folk Rock",
+   "Baroque Pop"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
