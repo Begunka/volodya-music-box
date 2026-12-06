@@ -570,7 +570,12 @@ def release_with_credits(kind, did, year, tracks):
     # у ранних изданий классики музыканты часто не указаны вовсе (Sgt. Pepper — один продюсер),
     # полные кредиты — у ремастеров и юбилейных изданий: до 4 таких, от новых (покажется «по переизданию»)
     seen = set(order)
-    re_ed = [v["id"] for v in reversed(versions) if v["id"] not in seen
+    if best[1] and len(best[1]["crew"]) >= 4:
+        return best
+    # у классики изданий тысячи — первая сотня по дате вся старая; новые берём отдельным запросом
+    late_vs = dg(f"masters/{did}/versions?" + urllib.parse.urlencode({"sort": "released", "sort_order": "desc", "per_page": 100}))
+    re_ed = [v["id"] for v in late_vs.get("versions", []) if v["id"] not in seen
+             and "Unofficial" not in str(v.get("format") or "")
              and re.search(r"remaster|anniversary|deluxe|expanded|reissue", str(v.get("format") or "") + " " + str(v.get("title") or ""), re.I)]
     for rid in re_ed[:4]:
         c = crew_of(rid)
