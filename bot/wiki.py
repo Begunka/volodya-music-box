@@ -310,23 +310,6 @@ def original_release(master_id, year):
     return dg(f"masters/{master_id}").get("main_release")
 
 
-def discogs_release(artist, title, year=None):
-    for kind in ("master", "release"):
-        data = dg("database/search?" + urllib.parse.urlencode(
-            {"type": kind, "artist": first_artist(artist), "release_title": title, "per_page": 8}))
-        best = None
-        for r in data.get("results", []):
-            r_artist, _, r_title = (r.get("title") or "").partition(" - ")
-            score = similar(r_title, title) + max(similar(r_artist, artist), similar(r_artist, first_artist(artist)))
-            if similar(r_title, title) >= 0.85 and score >= 1.5 and (not best or score > best[0]):
-                best = (score, r["id"])
-        if best:
-            if kind == "master":
-                return original_release(best[1], year)
-            return best[1]
-    return None
-
-
 def canon_name(c):
     """Имя в базе Discogs без номера тёзки: «John Smith (3)» → «John Smith»."""
     return re.sub(r"\s*\(\d+\)$", "", (c.get("name") or "").rstrip("*")).strip()
@@ -364,15 +347,6 @@ def crew_from_release(rel, rid, year=None, tracks=None):
     out = {"crew": crew, "src": f"https://www.discogs.com/release/{rid}", "_names": names}
     mark_release(out, rel, year, tracks)
     return out
-
-
-def credits_for(artist, title, year=None, tracks=None):
-    if not DISCOGS_TOKEN:
-        return None
-    rid = first_found(lambda a, t: discogs_release(a, t, year), artist, title)
-    if not rid:
-        return None
-    return crew_from_release(dg(f"releases/{rid}"), rid, year, tracks)
 
 
 def mark_release(info, rel, year, tracks):
@@ -786,6 +760,7 @@ def main():
         return st is None or (isinstance(st, (int, float)) and now - st > RETRY_DAYS * 86400)
 
     names = load(NAMES, {})
+    dates_all = load(ROOT / "dates.json", {})
     todo = [a for a in albums if a.get("artist") and not a["title"].startswith("http") and due(a)]
     print(f"К проверке: {len(todo)}")
     done = found = 0
@@ -796,7 +771,8 @@ def main():
         artist, title = a["artist"], a["title"]
         try:
             w = wiki_for(artist, title, a["id"])
-            c = credits_for(artist, title, a.get("year"), a.get("tracks"))
+            # состав — тем же каскадом, что и перепроверка (dates.json → поиск → дискография)
+            c = find_crew(a, dates_all)[0] if DISCOGS_TOKEN else None
         except Exception as e:     # сеть: не запоминаем, попробуем в следующий раз
             print(f"  ошибка ({e}): {artist} — {title}")
             continue
