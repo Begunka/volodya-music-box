@@ -227,7 +227,7 @@ SKIP_ROLES = re.compile(r"lacquer|master|design|photo|artwork|art direction|line
                         r"other|sleeve|painting|logo|concept|tape op|supervis|contractor|written|composed|lyrics|music by|songwriter|"
                         r"words by|adapted|libretto|text by|technician|^\s*crew|booking|lighting|creative director|public relations|"
                         r"promotion|research|product manager|make-up|hair|tour manager|stage manager|advisor|plated|"
-                        r"drawing|luthier|post production|transcription|road|catering|security|merchandis|art by|styling|project manager|editor|cgi|equipment|film director", re.I)
+                        r"drawing|luthier|post production|transcription|road|catering|security|merchandis|art by|styling|project manager|editor|cgi|equipment|film director|assemblage|costume|wardrobe|sculpt|waxwork", re.I)
 PROD_ROLES = re.compile(r"produc|engineer|recorded|mixed|mixing|arranged|conduct|orchestrat", re.I)
 RU_ROLE = [("Musician", "музыкант"), ("Guest", "гость"), ("Backing Band", "аккомпанирующий состав"), ("Band", "группа"),
            ("Soloist", "солист"), ("Ensemble", "ансамбль"), ("Speech", "речь"), ("Narrator", "рассказчик"),
@@ -548,7 +548,7 @@ def release_with_credits(kind, did, year, tracks):
         rel = dg(f"releases/{did}")
         c = crew_from_release(rel, did, year, tracks)
         TRACE.append(f"r{did}:{rel.get('year')}:{rel.get('title')}:m{rel.get('master_id')}")
-        if c or not rel.get("master_id"):
+        if (c and len(c["crew"]) >= 4) or not rel.get("master_id"):
             return did, c
         kind, did = "m", rel["master_id"]
     m = dg(f"masters/{did}")
@@ -558,11 +558,16 @@ def release_with_credits(kind, did, year, tracks):
     versions = [v for v in vs.get("versions", []) if "Unofficial" not in str(v.get("format") or "")]
     same = [v["id"] for v in versions if year and str(v.get("released") or "")[:4] == str(year)]
     order = ([main] if main and year and my == str(year) else []) + same[:4] + ([main] if main else []) + [v["id"] for v in versions][:4]
+    # первое издание, где в составе хотя бы 4 человека; иначе самое полное из проверенных
+    # (у основного издания Sgt. Pepper в кредитах почти одна обложка)
+    best = (None, None)
     for rid in list(dict.fromkeys(order))[:8]:
         c = crew_of(rid)
-        if c:
+        if c and len(c["crew"]) >= 4:
             return rid, c
-    return None, None
+        if c and (not best[1] or len(c["crew"]) > len(best[1]["crew"])):
+            best = (rid, c)
+    return best
 
 
 TRACE = []   # что проверено для последнего альбома — в лог, если состав не нашёлся
@@ -810,7 +815,7 @@ def main():
         cn, why = 0, {}
         todo_c = [a for a in albums if a.get("artist") and not a["title"].startswith("http")
                   and (not only or a["id"] in only)
-                  and not (pack(a["id"] // PACK).get(str(a["id"])) or {}).get("crew")
+                  and len((pack(a["id"] // PACK).get(str(a["id"])) or {}).get("crew") or []) < 4
                   and (only or not isinstance(state.get("c3:" + str(a["id"])), (int, float))
                        or now - state["c3:" + str(a["id"])] > RETRY_DAYS * 86400)]
         # сначала те, чью запись в Discogs уже знает dates.py — это дёшево
@@ -827,11 +832,14 @@ def main():
             state["c3:" + str(a["id"])] = int(time.time())
             why[how] = why.get(how, 0) + 1
             print(f"{'+' if c else '-'} состав [{how}] {a['artist']} — {a['title']}" + ("" if c else "  " + " ".join(TRACE)[:400]))
-            if c:
+            info = pack(a["id"] // PACK).setdefault(str(a["id"]), {})
+            if c and len(c["crew"]) > len(info.get("crew") or []):
                 names.update({str(i): v for i, v in c.pop("_names").items()})
-                info = pack(a["id"] // PACK).setdefault(str(a["id"]), {})
+                info.pop("late", None)
                 info.update(c)
                 cn += 1
+            elif not info:
+                pack(a["id"] // PACK).pop(str(a["id"]), None)
         print(f"Состав найден: {cn}; итоги поиска: {why}")
     # статьи об альбоме нет — статья об исполнителе (раз в 30 дней на альбом, кэш по исполнителю)
     acache, an = {}, 0
