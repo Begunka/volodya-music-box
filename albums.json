@@ -15876,5 +15876,26 @@
   "genre_src": "discogs",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "Exposition universelle",
+  "artist": "Orwell",
+  "date": "2015-09-11",
+  "tracks": 14,
+  "year": "2015",
+  "id": 767,
+  "added": "2026-12-06T06:20:04",
+  "genres": [
+   "Electronic",
+   "Pop",
+   "Classical"
+  ],
+  "styles": [
+   "Baroque",
+   "Modern Classical"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
