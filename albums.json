@@ -15898,5 +15898,25 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/6909"
+ },
+ {
+  "title": "Fugue",
+  "artist": "Mehdi Zannad",
+  "date": "2011-05-02",
+  "tracks": 10,
+  "year": "2011",
+  "id": 768,
+  "added": "2026-12-06T10:09:04",
+  "genres": [
+   "Rock",
+   "Pop"
+  ],
+  "styles": [
+   "Acoustic",
+   "Chanson"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
