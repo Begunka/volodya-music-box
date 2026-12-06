@@ -832,8 +832,8 @@ def main():
         todo_c = [a for a in albums if a.get("artist") and not a["title"].startswith("http")
                   and (not only or a["id"] in only)
                   and len((pack(a["id"] // PACK).get(str(a["id"])) or {}).get("crew") or []) < 4
-                  and (only or not isinstance(state.get("c3:" + str(a["id"])), (int, float))
-                       or now - state["c3:" + str(a["id"])] > RETRY_DAYS * 86400)]
+                  and (only or not isinstance(state.get("c4:" + str(a["id"])), (int, float))
+                       or now - state["c4:" + str(a["id"])] > RETRY_DAYS * 86400)]
         # сначала те, чью запись в Discogs уже знает dates.py — это дёшево
         todo_c.sort(key=lambda a: not ((dates.get(str(a["id"])) or {}).get("ids") or {}).get("dg"))
         print(f"Без состава к проверке: {len(todo_c)}")
@@ -845,7 +845,7 @@ def main():
             except Exception as e:
                 print(f"  состав ({e}): {a['artist']} — {a['title']}")
                 continue
-            state["c3:" + str(a["id"])] = int(time.time())
+            state["c4:" + str(a["id"])] = int(time.time())
             why[how] = why.get(how, 0) + 1
             print(f"{'+' if c else '-'} состав [{how}] {a['artist']} — {a['title']}" + ("" if c else "  " + " ".join(TRACE)[:400]))
             info = pack(a["id"] // PACK).setdefault(str(a["id"]), {})
