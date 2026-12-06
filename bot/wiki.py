@@ -434,13 +434,17 @@ def title_score(a, theirs):
     from enrich import title_match
     ours = [a["title"]] + ([a["title_full"]] if a.get("title_full") else [])
     sc = max(title_match(o, theirs or "") for o in ours)
-    # «Fugu 1» и «Fugu, Vol. 1» — одно и то же
-    if simple_title(theirs) and simple_title(theirs) in {simple_title(o) for o in ours}:
-        sc = max(sc, 0.95)
-    # «X / Y», «Подзаголовок: Название», «Moondog In Europe» при нашем «In Europe»
-    parts = [x for x in re.split(r"\s*/\s*|\s*:\s+", theirs or "") if x.strip()]
+    # «Fugu 1» = «Fugu, Vol. 1», «666» = «6 6 6»: сравнение упрощённых форм без пробелов
+    flat = lambda x: simple_title(x).replace(" ", "")
+    if flat(theirs) and flat(theirs) in {flat(o) for o in ours}:
+        sc = max(sc, 0.97)
+    if norm(theirs or "") in {norm(o) for o in ours}:
+        sc = max(sc, 1.05)       # точное совпадение выше любых частичных
+    # «X / Y», «Подзаголовок: Название», «Подзаголовок, Название», «Moondog In Europe» при нашем «In Europe»
+    # — ниже точного: «Moon Safari / The Virgin Suicides» не должен обойти сам «Moon Safari»
+    parts = [x for x in re.split(r"\s*/\s*|\s*:\s+|,\s+", theirs or "") if x.strip()]
     if len(parts) > 1:
-        sc = max([sc] + [0.95 * max(title_match(o, x) for o in ours) for x in parts])
+        sc = max([sc] + [0.9 * max(title_match(o, x) for o in ours) for x in parts])
     for name in [first_artist(a.get("artist") or "")]:
         if name and norm(theirs or "").startswith(norm(name) + " "):
             sc = max(sc, 0.95 * title_match(a["title"], norm(theirs)[len(norm(name)) + 1:]))
@@ -449,42 +453,57 @@ def title_score(a, theirs):
 
 def artist_score(a, theirs):
     from dates import names
+    from enrich import latin
+    from difflib import SequenceMatcher
     theirs = re.sub(r"\s*\(\d+\)|\*", "", theirs or "")
-    return max(similar(x, y) for x in names(theirs) for y in names(a.get("artist")))
+    ours = names(a.get("artist")) + artist_variants(a.get("artist") or "")[:2]
+    # «Аквариум» и «Aquarium»: сравниваем и в транслите
+    return max(max(similar(x, y), SequenceMatcher(None, latin(x), latin(y)).ratio())
+               for x in names(theirs) for y in ours)
 
 
-def pick(results, a, title_of, artist_of):
-    """Лучший кандидат: название ≥ 0.85, исполнитель ≥ 0.6; при равенстве — ближе по году."""
-    best = None
+def popularity(r):
+    """Сколько людей держат запись в коллекции: у основного мастера альбома их на порядки больше,
+    чем у случайного одноимённого издания или бокс-сета."""
+    import math
+    c = r.get("community") or (r.get("stats") or {}).get("community") or {}
+    return math.log10((c.get("have") or c.get("in_collection") or 0) + 1)
+
+
+def pick(results, a, title_of, artist_of, n=1):
+    """Лучшие кандидаты: название ≥ 0.85, исполнитель ≥ 0.6; выше — точнее название, ближе год, популярнее."""
+    out = []
     y = int(a["year"]) if str(a.get("year") or "").isdigit() else None
     for r in results:
         t, ar = title_score(a, title_of(r)), artist_score(a, artist_of(r))
         if t < 0.85 or ar < 0.6:
             continue
         ry = int(r.get("year") or 0) or None
-        sc = t + ar - (min(abs(ry - y), 10) * 0.03 if y and ry else 0.05)
-        if not best or sc > best[0]:
-            best = (sc, r)
-    return best[1] if best else None
+        sc = t + ar - (min(abs(ry - y), 10) * 0.03 if y and ry else 0.05) + 0.06 * popularity(r)
+        out.append((sc, r))
+    out.sort(key=lambda x: -x[0])
+    rs = [r for _, r in out[:n]]
+    return rs if n > 1 else (rs[0] if rs else None)
 
 
 def search_release(a):
-    """('m', id) / ('r', id) или None — поиском по нескольким формам названия."""
+    """До трёх кандидатов [('m'|'r', id), …] поиском по нескольким формам названия."""
     titles = list(dict.fromkeys(x for x in (a["title"], simple_title(a["title"]), a.get("title_full"),
                                             re.sub(r"[^\w]+", " ", a["title"]).strip()) if x))
     split = lambda r: (r.get("title") or "").partition(" - ")
+    out = []
     for kind in ("master", "release"):
         for t in titles[:3]:
             data = dg("database/search?" + urllib.parse.urlencode(
-                {"type": kind, "artist": first_artist(a["artist"]), "release_title": t, "per_page": 15}))
-            r = pick(data.get("results", []), a, lambda r: split(r)[2], lambda r: split(r)[0])
-            if r:
-                return kind[0], r["id"]
+                {"type": kind, "artist": first_artist(a["artist"]), "release_title": t, "per_page": 25}))
+            out += [(kind[0], r["id"]) for r in pick(data.get("results", []), a, lambda r: split(r)[2], lambda r: split(r)[0], 3)]
+            if out:
+                return list(dict.fromkeys(out))[:3]
     # свободный поиск: «исполнитель название» одной строкой
-    data = dg("database/search?" + urllib.parse.urlencode({"q": f"{first_artist(a['artist'])} {simple_title(a['title'])}", "per_page": 15}))
-    r = pick([x for x in data.get("results", []) if x.get("type") in ("master", "release")], a,
-             lambda r: split(r)[2], lambda r: split(r)[0])
-    return (r["type"][0], r["id"]) if r else None
+    data = dg("database/search?" + urllib.parse.urlencode({"q": f"{first_artist(a['artist'])} {simple_title(a['title'])}", "per_page": 25}))
+    rs = pick([x for x in data.get("results", []) if x.get("type") in ("master", "release")], a,
+              lambda r: split(r)[2], lambda r: split(r)[0], 3)
+    return [(r["type"][0], r["id"]) for r in rs]
 
 
 _artist_rel = {}
@@ -509,10 +528,10 @@ def artist_release(a):
                     if page >= (d.get("pagination") or {}).get("pages", 1):
                         break
             _artist_rel[key] = rels
-        r = pick(_artist_rel[key], a, lambda r: r.get("title"), lambda r: r.get("artist"))
-        if r:
-            return ("m" if r.get("type") == "master" else "r"), r["id"]
-    return None
+        rs = pick(_artist_rel[key], a, lambda r: r.get("title"), lambda r: r.get("artist"), 3)
+        if rs:
+            return [("m" if r.get("type") == "master" else "r", r["id"]) for r in rs]
+    return []
 
 
 def release_with_credits(kind, did, year, tracks):
@@ -557,20 +576,25 @@ def find_crew(a, dates):
     known = (((dates.get(str(a["id"])) or {}).get("ids") or {}).get("dg") or "")
     steps = []
     if known:
-        steps.append(("dates", lambda: (known[0], int(known[1:]))))
+        steps.append(("dates", lambda: [(known[0], int(known[1:]))]))
     steps += [("поиск", lambda: search_release(a)), ("дискография", lambda: artist_release(a))]
     for name, fn in steps:
         try:
-            found = fn()
-            if not found or found in tried:
-                continue
-            tried.append(found)
-            rid, c = release_with_credits(found[0], found[1], year, tracks)
-        except Exception as e:      # устаревший номер в dates.json (404) и т.п. — к следующему шагу
+            cands = fn() or []
+        except Exception as e:
             print(f"  {name}: {e}")
             continue
-        if c:
-            return c, name
+        for found in cands:
+            if found in tried:
+                continue
+            tried.append(found)
+            try:
+                rid, c = release_with_credits(found[0], found[1], year, tracks)
+            except Exception as e:      # устаревший номер в dates.json (404) и т.п. — к следующему кандидату
+                print(f"  {name}: {e}")
+                continue
+            if c:
+                return c, name
     return None, ("нет кредитов" if tried else "не найден")
 
 
@@ -787,8 +811,8 @@ def main():
         todo_c = [a for a in albums if a.get("artist") and not a["title"].startswith("http")
                   and (not only or a["id"] in only)
                   and not (pack(a["id"] // PACK).get(str(a["id"])) or {}).get("crew")
-                  and (only or not isinstance(state.get("c2:" + str(a["id"])), (int, float))
-                       or now - state["c2:" + str(a["id"])] > RETRY_DAYS * 86400)]
+                  and (only or not isinstance(state.get("c3:" + str(a["id"])), (int, float))
+                       or now - state["c3:" + str(a["id"])] > RETRY_DAYS * 86400)]
         # сначала те, чью запись в Discogs уже знает dates.py — это дёшево
         todo_c.sort(key=lambda a: not ((dates.get(str(a["id"])) or {}).get("ids") or {}).get("dg"))
         print(f"Без состава к проверке: {len(todo_c)}")
@@ -800,7 +824,7 @@ def main():
             except Exception as e:
                 print(f"  состав ({e}): {a['artist']} — {a['title']}")
                 continue
-            state["c2:" + str(a["id"])] = int(time.time())
+            state["c3:" + str(a["id"])] = int(time.time())
             why[how] = why.get(how, 0) + 1
             print(f"{'+' if c else '-'} состав [{how}] {a['artist']} — {a['title']}" + ("" if c else "  " + " ".join(TRACE)[:400]))
             if c:
