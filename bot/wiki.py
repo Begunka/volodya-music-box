@@ -567,6 +567,17 @@ def release_with_credits(kind, did, year, tracks):
             return rid, c
         if c and (not best[1] or len(c["crew"]) > len(best[1]["crew"])):
             best = (rid, c)
+    # у ранних изданий классики музыканты часто не указаны вовсе (Sgt. Pepper — один продюсер),
+    # полные кредиты — у ремастеров и юбилейных изданий: до 4 таких, от новых (покажется «по переизданию»)
+    seen = set(order)
+    re_ed = [v["id"] for v in reversed(versions) if v["id"] not in seen
+             and re.search(r"remaster|anniversary|deluxe|expanded|reissue", str(v.get("format") or "") + " " + str(v.get("title") or ""), re.I)]
+    for rid in re_ed[:4]:
+        c = crew_of(rid)
+        if c and (not best[1] or len(c["crew"]) > len(best[1]["crew"])):
+            best = (rid, c)
+            if len(c["crew"]) >= 4:
+                break
     return best
 
 
