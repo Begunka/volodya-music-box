@@ -425,6 +425,7 @@ def simple_title(t):
     """«Fugu, Vol. 1 (Remastered Edition)» → «fugu 1»: без пометок изданий, Vol./Part/No. и знаков."""
     from parser import clean_title
     t = clean_title(t or "").lower()
+    t = re.sub(r"\s*[\(\[][^\)\]]*\b(live|demo|ost|soundtrack|original)\b[^\)\]]*[\)\]]", "", t)
     t = re.sub(r"\b(vol(ume)?|pt|part|no|number|chapter|ч(асть)?)\b\.?", " ", t)
     return norm(t)
 
@@ -436,9 +437,13 @@ def title_score(a, theirs):
     # «Fugu 1» и «Fugu, Vol. 1» — одно и то же
     if simple_title(theirs) and simple_title(theirs) in {simple_title(o) for o in ours}:
         sc = max(sc, 0.95)
-    parts = [x for x in re.split(r"\s*/\s*", theirs or "") if x.strip()]
+    # «X / Y», «Подзаголовок: Название», «Moondog In Europe» при нашем «In Europe»
+    parts = [x for x in re.split(r"\s*/\s*|\s*:\s+", theirs or "") if x.strip()]
     if len(parts) > 1:
-        sc = max([sc] + [0.95 * title_match(a["title"], x) for x in parts])
+        sc = max([sc] + [0.95 * max(title_match(o, x) for o in ours) for x in parts])
+    for name in [first_artist(a.get("artist") or "")]:
+        if name and norm(theirs or "").startswith(norm(name) + " "):
+            sc = max(sc, 0.95 * title_match(a["title"], norm(theirs)[len(norm(name)) + 1:]))
     return sc
 
 
@@ -510,26 +515,29 @@ def artist_release(a):
     return None
 
 
-def has_credits(rel):
-    return bool(rel.get("extraartists") or any(t.get("extraartists") for t in rel.get("tracklist", [])))
-
-
-def release_with_credits(kind, did, year):
-    """(id релиза, релиз) с кредитами: у мастера — ранние издания в год выхода, потом основное, потом прочие."""
+def release_with_credits(kind, did, year, tracks):
+    """(id релиза, состав) с непустым составом (после фильтра ролей: одни авторы песен — не состав).
+    Порядок: основное издание мастера, если оно того же года; ранние издания года выхода;
+    основное в любом случае; остальные. До 8 релизов."""
+    def crew_of(rid):
+        c = crew_from_release(dg(f"releases/{rid}"), rid, year, tracks)
+        return c if c and c["crew"] else None
     if kind == "r":
         rel = dg(f"releases/{did}")
-        if has_credits(rel) or not rel.get("master_id"):
-            return (did, rel) if has_credits(rel) else (None, None)
+        c = crew_from_release(rel, did, year, tracks)
+        if c or not rel.get("master_id"):
+            return did, c
         kind, did = "m", rel["master_id"]
-    vs = dg(f"masters/{did}/versions?" + urllib.parse.urlencode({"sort": "released", "sort_order": "asc", "per_page": 50}))
+    m = dg(f"masters/{did}")
+    main, my = m.get("main_release"), str(m.get("year") or "")
+    vs = dg(f"masters/{did}/versions?" + urllib.parse.urlencode({"sort": "released", "sort_order": "asc", "per_page": 100}))
     versions = [v for v in vs.get("versions", []) if "Unofficial" not in str(v.get("format") or "")]
-    main = dg(f"masters/{did}").get("main_release")
-    first = [v["id"] for v in versions if year and str(v.get("released") or "")[:4] == str(year)]
-    order = list(dict.fromkeys(first[:3] + ([main] if main else []) + [v["id"] for v in versions][:3]))
-    for rid in order[:5]:
-        rel = dg(f"releases/{rid}")
-        if has_credits(rel):
-            return rid, rel
+    same = [v["id"] for v in versions if year and str(v.get("released") or "")[:4] == str(year)]
+    order = ([main] if main and year and my == str(year) else []) + same[:4] + ([main] if main else []) + [v["id"] for v in versions][:4]
+    for rid in list(dict.fromkeys(order))[:8]:
+        c = crew_of(rid)
+        if c:
+            return rid, c
     return None, None
 
 
@@ -543,13 +551,17 @@ def find_crew(a, dates):
         steps.append(("dates", lambda: (known[0], int(known[1:]))))
     steps += [("поиск", lambda: search_release(a)), ("дискография", lambda: artist_release(a))]
     for name, fn in steps:
-        found = fn()
-        if not found or found in tried:
+        try:
+            found = fn()
+            if not found or found in tried:
+                continue
+            tried.append(found)
+            rid, c = release_with_credits(found[0], found[1], year, tracks)
+        except Exception as e:      # устаревший номер в dates.json (404) и т.п. — к следующему шагу
+            print(f"  {name}: {e}")
             continue
-        tried.append(found)
-        rid, rel = release_with_credits(found[0], found[1], year)
-        if rel:
-            return crew_from_release(rel, rid, year, tracks), name
+        if c:
+            return c, name
     return None, ("нет кредитов" if tried else "не найден")
 
 
@@ -766,8 +778,8 @@ def main():
         todo_c = [a for a in albums if a.get("artist") and not a["title"].startswith("http")
                   and (not only or a["id"] in only)
                   and not (pack(a["id"] // PACK).get(str(a["id"])) or {}).get("crew")
-                  and (only or not isinstance(state.get("c" + str(a["id"])), (int, float))
-                       or now - state["c" + str(a["id"])] > RETRY_DAYS * 86400)]
+                  and (only or not isinstance(state.get("c2:" + str(a["id"])), (int, float))
+                       or now - state["c2:" + str(a["id"])] > RETRY_DAYS * 86400)]
         # сначала те, чью запись в Discogs уже знает dates.py — это дёшево
         todo_c.sort(key=lambda a: not ((dates.get(str(a["id"])) or {}).get("ids") or {}).get("dg"))
         print(f"Без состава к проверке: {len(todo_c)}")
@@ -779,7 +791,7 @@ def main():
             except Exception as e:
                 print(f"  состав ({e}): {a['artist']} — {a['title']}")
                 continue
-            state["c" + str(a["id"])] = int(time.time())
+            state["c2:" + str(a["id"])] = int(time.time())
             why[how] = why.get(how, 0) + 1
             print(f"{'+' if c else '-'} состав [{how}] {a['artist']} — {a['title']}")
             if c:
