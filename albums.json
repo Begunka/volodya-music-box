@@ -15918,5 +15918,29 @@
   "genre_src": "discogs",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "the now now and never",
+  "artist": "what is your name?",
+  "date": "2023-09-08",
+  "tracks": 8,
+  "year": "2022",
+  "id": 769,
+  "added": "2026-12-06T12:26:39",
+  "genres": [
+   "Electronic",
+   "Rock",
+   "Pop"
+  ],
+  "styles": [
+   "Alternative Rock",
+   "Dream Pop",
+   "Indie Rock",
+   "Math Rock"
+  ],
+  "genre_src": "discogs",
+  "reissue_year": "2023",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
