@@ -520,16 +520,21 @@ def release_with_credits(kind, did, year, tracks):
     Порядок: основное издание мастера, если оно того же года; ранние издания года выхода;
     основное в любом случае; остальные. До 8 релизов."""
     def crew_of(rid):
-        c = crew_from_release(dg(f"releases/{rid}"), rid, year, tracks)
+        rel = dg(f"releases/{rid}")
+        c = crew_from_release(rel, rid, year, tracks)
+        n = len(rel.get("extraartists") or []) + sum(len(t.get("extraartists") or []) for t in rel.get("tracklist", []))
+        TRACE.append(f"r{rid}:{rel.get('year')}:{n}кр:{len(c['crew']) if c else 0}")
         return c if c and c["crew"] else None
     if kind == "r":
         rel = dg(f"releases/{did}")
         c = crew_from_release(rel, did, year, tracks)
+        TRACE.append(f"r{did}:{rel.get('year')}:{rel.get('title')}:m{rel.get('master_id')}")
         if c or not rel.get("master_id"):
             return did, c
         kind, did = "m", rel["master_id"]
     m = dg(f"masters/{did}")
     main, my = m.get("main_release"), str(m.get("year") or "")
+    TRACE.append(f"m{did}:{my}:{m.get('title')}:main{main}")
     vs = dg(f"masters/{did}/versions?" + urllib.parse.urlencode({"sort": "released", "sort_order": "asc", "per_page": 100}))
     versions = [v for v in vs.get("versions", []) if "Unofficial" not in str(v.get("format") or "")]
     same = [v["id"] for v in versions if year and str(v.get("released") or "")[:4] == str(year)]
@@ -541,10 +546,14 @@ def release_with_credits(kind, did, year, tracks):
     return None, None
 
 
+TRACE = []   # что проверено для последнего альбома — в лог, если состав не нашёлся
+
+
 def find_crew(a, dates):
     """Состав для альбома каскадом. Возвращает (crew-словарь или None, откуда)."""
     year, tracks = a.get("year"), a.get("tracks")
     tried = []
+    TRACE.clear()
     known = (((dates.get(str(a["id"])) or {}).get("ids") or {}).get("dg") or "")
     steps = []
     if known:
@@ -793,7 +802,7 @@ def main():
                 continue
             state["c2:" + str(a["id"])] = int(time.time())
             why[how] = why.get(how, 0) + 1
-            print(f"{'+' if c else '-'} состав [{how}] {a['artist']} — {a['title']}")
+            print(f"{'+' if c else '-'} состав [{how}] {a['artist']} — {a['title']}" + ("" if c else "  " + " ".join(TRACE)[:400]))
             if c:
                 names.update({str(i): v for i, v in c.pop("_names").items()})
                 info = pack(a["id"] // PACK).setdefault(str(a["id"]), {})
