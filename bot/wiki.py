@@ -413,6 +413,146 @@ def retranslate(packs):
     return n
 
 
+# ---------- поиск релиза для состава: каскад ----------
+# Точный поиск по названию часто промахивается: «Fugu, Vol. 1» в архиве и «Fugu 1» в Discogs,
+# «(Remastered Edition)», другая письменность. Поэтому:
+#   1) запись Discogs, которую уже нашёл dates.py (dates.json → ids.dg) — без поисковых запросов;
+#   2) поиск мастеров/релизов по нескольким формам названия с мягким сравнением (как в dates.py);
+#   3) дискография исполнителя в Discogs;
+# и у найденного мастера — первое издание с кредитами (раннее в год выхода, иначе основное).
+
+def simple_title(t):
+    """«Fugu, Vol. 1 (Remastered Edition)» → «fugu 1»: без пометок изданий, Vol./Part/No. и знаков."""
+    from parser import clean_title
+    t = clean_title(t or "").lower()
+    t = re.sub(r"\b(vol(ume)?|pt|part|no|number|chapter|ч(асть)?)\b\.?", " ", t)
+    return norm(t)
+
+
+def title_score(a, theirs):
+    from enrich import title_match
+    ours = [a["title"]] + ([a["title_full"]] if a.get("title_full") else [])
+    sc = max(title_match(o, theirs or "") for o in ours)
+    # «Fugu 1» и «Fugu, Vol. 1» — одно и то же
+    if simple_title(theirs) and simple_title(theirs) in {simple_title(o) for o in ours}:
+        sc = max(sc, 0.95)
+    parts = [x for x in re.split(r"\s*/\s*", theirs or "") if x.strip()]
+    if len(parts) > 1:
+        sc = max([sc] + [0.95 * title_match(a["title"], x) for x in parts])
+    return sc
+
+
+def artist_score(a, theirs):
+    from dates import names
+    theirs = re.sub(r"\s*\(\d+\)|\*", "", theirs or "")
+    return max(similar(x, y) for x in names(theirs) for y in names(a.get("artist")))
+
+
+def pick(results, a, title_of, artist_of):
+    """Лучший кандидат: название ≥ 0.85, исполнитель ≥ 0.6; при равенстве — ближе по году."""
+    best = None
+    y = int(a["year"]) if str(a.get("year") or "").isdigit() else None
+    for r in results:
+        t, ar = title_score(a, title_of(r)), artist_score(a, artist_of(r))
+        if t < 0.85 or ar < 0.6:
+            continue
+        ry = int(r.get("year") or 0) or None
+        sc = t + ar - (min(abs(ry - y), 10) * 0.03 if y and ry else 0.05)
+        if not best or sc > best[0]:
+            best = (sc, r)
+    return best[1] if best else None
+
+
+def search_release(a):
+    """('m', id) / ('r', id) или None — поиском по нескольким формам названия."""
+    titles = list(dict.fromkeys(x for x in (a["title"], simple_title(a["title"]), a.get("title_full"),
+                                            re.sub(r"[^\w]+", " ", a["title"]).strip()) if x))
+    split = lambda r: (r.get("title") or "").partition(" - ")
+    for kind in ("master", "release"):
+        for t in titles[:3]:
+            data = dg("database/search?" + urllib.parse.urlencode(
+                {"type": kind, "artist": first_artist(a["artist"]), "release_title": t, "per_page": 15}))
+            r = pick(data.get("results", []), a, lambda r: split(r)[2], lambda r: split(r)[0])
+            if r:
+                return kind[0], r["id"]
+    # свободный поиск: «исполнитель название» одной строкой
+    data = dg("database/search?" + urllib.parse.urlencode({"q": f"{first_artist(a['artist'])} {simple_title(a['title'])}", "per_page": 15}))
+    r = pick([x for x in data.get("results", []) if x.get("type") in ("master", "release")], a,
+             lambda r: split(r)[2], lambda r: split(r)[0])
+    return (r["type"][0], r["id"]) if r else None
+
+
+_artist_rel = {}
+
+
+def artist_release(a):
+    """Альбом в дискографии исполнителя на Discogs (основная роль): ('m'|'r', id) или None."""
+    from genres import is_various
+    if is_various(a.get("artist")):
+        return None
+    for name in dict.fromkeys([first_artist(a["artist"])] + artist_variants(a["artist"])[:2]):
+        key = norm(name)
+        if key not in _artist_rel:
+            data = dg("database/search?" + urllib.parse.urlencode({"type": "artist", "q": name, "per_page": 5}))
+            ids = [r["id"] for r in data.get("results", [])
+                   if similar(re.sub(r"\s*\(\d+\)", "", r.get("title", "")), name) >= 0.9][:2]
+            rels = []
+            for aid in ids:
+                for page in (1, 2, 3):
+                    d = dg(f"artists/{aid}/releases?" + urllib.parse.urlencode({"sort": "year", "per_page": 100, "page": page}))
+                    rels += [r for r in d.get("releases", []) if r.get("role") == "Main"]
+                    if page >= (d.get("pagination") or {}).get("pages", 1):
+                        break
+            _artist_rel[key] = rels
+        r = pick(_artist_rel[key], a, lambda r: r.get("title"), lambda r: r.get("artist"))
+        if r:
+            return ("m" if r.get("type") == "master" else "r"), r["id"]
+    return None
+
+
+def has_credits(rel):
+    return bool(rel.get("extraartists") or any(t.get("extraartists") for t in rel.get("tracklist", [])))
+
+
+def release_with_credits(kind, did, year):
+    """(id релиза, релиз) с кредитами: у мастера — ранние издания в год выхода, потом основное, потом прочие."""
+    if kind == "r":
+        rel = dg(f"releases/{did}")
+        if has_credits(rel) or not rel.get("master_id"):
+            return (did, rel) if has_credits(rel) else (None, None)
+        kind, did = "m", rel["master_id"]
+    vs = dg(f"masters/{did}/versions?" + urllib.parse.urlencode({"sort": "released", "sort_order": "asc", "per_page": 50}))
+    versions = [v for v in vs.get("versions", []) if "Unofficial" not in str(v.get("format") or "")]
+    main = dg(f"masters/{did}").get("main_release")
+    first = [v["id"] for v in versions if year and str(v.get("released") or "")[:4] == str(year)]
+    order = list(dict.fromkeys(first[:3] + ([main] if main else []) + [v["id"] for v in versions][:3]))
+    for rid in order[:5]:
+        rel = dg(f"releases/{rid}")
+        if has_credits(rel):
+            return rid, rel
+    return None, None
+
+
+def find_crew(a, dates):
+    """Состав для альбома каскадом. Возвращает (crew-словарь или None, откуда)."""
+    year, tracks = a.get("year"), a.get("tracks")
+    tried = []
+    known = (((dates.get(str(a["id"])) or {}).get("ids") or {}).get("dg") or "")
+    steps = []
+    if known:
+        steps.append(("dates", lambda: (known[0], int(known[1:]))))
+    steps += [("поиск", lambda: search_release(a)), ("дискография", lambda: artist_release(a))]
+    for name, fn in steps:
+        found = fn()
+        if not found or found in tried:
+            continue
+        tried.append(found)
+        rid, rel = release_with_credits(found[0], found[1], year)
+        if rel:
+            return crew_from_release(rel, rid, year, tracks), name
+    return None, ("нет кредитов" if tried else "не найден")
+
+
 # ---------- люди в нескольких альбомах ----------
 # wiki/people.json: {"discogs id": ["Имя", [[номер альбома, "роль"], ...]]} — только те,
 # кто есть в составе хотя бы двух альбомов архива. Карточка подчёркивает их имена.
@@ -604,6 +744,9 @@ def main():
         if c:
             names.update({str(i): v for i, v in c.pop("_names").items()})
             info.update(c)
+        elif old.get("crew"):
+            # строгий поиск не нашёл, а каскад раньше нашёл — не теряем
+            info.update({k: old[k] for k in ("crew", "src", "ry", "rn", "late") if k in old})
         p = pack(a["id"] // PACK)
         if info:
             p[str(a["id"])] = info
@@ -616,6 +759,35 @@ def main():
         print(f"{'+' if info else '-'} {'W' + w['lang'] if w else '  '} {'C' + str(len(c['crew'])) if c else '  '}  {artist} — {title}")
         if done % 20 == 0:
             save(packs, state)
+    # состава нет — ищем каскадом (раз в 30 дней на альбом; раньше состав искался только вместе со статьёй)
+    if DISCOGS_TOKEN:
+        dates = load(ROOT / "dates.json", {})
+        cn, why = 0, {}
+        todo_c = [a for a in albums if a.get("artist") and not a["title"].startswith("http")
+                  and (not only or a["id"] in only)
+                  and not (pack(a["id"] // PACK).get(str(a["id"])) or {}).get("crew")
+                  and (only or not isinstance(state.get("c" + str(a["id"])), (int, float))
+                       or now - state["c" + str(a["id"])] > RETRY_DAYS * 86400)]
+        # сначала те, чью запись в Discogs уже знает dates.py — это дёшево
+        todo_c.sort(key=lambda a: not ((dates.get(str(a["id"])) or {}).get("ids") or {}).get("dg"))
+        print(f"Без состава к проверке: {len(todo_c)}")
+        for a in todo_c:
+            if time.time() > deadline:
+                break
+            try:
+                c, how = find_crew(a, dates)
+            except Exception as e:
+                print(f"  состав ({e}): {a['artist']} — {a['title']}")
+                continue
+            state["c" + str(a["id"])] = int(time.time())
+            why[how] = why.get(how, 0) + 1
+            print(f"{'+' if c else '-'} состав [{how}] {a['artist']} — {a['title']}")
+            if c:
+                names.update({str(i): v for i, v in c.pop("_names").items()})
+                info = pack(a["id"] // PACK).setdefault(str(a["id"]), {})
+                info.update(c)
+                cn += 1
+        print(f"Состав найден: {cn}; итоги поиска: {why}")
     # статьи об альбоме нет — статья об исполнителе (раз в 30 дней на альбом, кэш по исполнителю)
     acache, an = {}, 0
     for a in albums:
