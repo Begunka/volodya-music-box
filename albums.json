@@ -16032,6 +16032,10 @@
   "year": "2026",
   "id": 774,
   "added": "2026-12-07T15:16:30",
+  "cover_ext": "webp",
+  "year_suspect": "1975",
+  "year_tried": 1796656650,
+  "disco_v": 2,
   "genres": [
    "Latin"
   ],
@@ -16040,10 +16044,7 @@
    "Latin Jazz",
    "Salsa"
   ],
-  "genre_src": "artist",
-  "cover_ext": "webp",
-  "year_suspect": "1975",
-  "year_tried": 1796656650,
-  "disco_v": 2
+  "genre_src": "itunes",
+  "genre_tried": 1796656724
  }
 ]
