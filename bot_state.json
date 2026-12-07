@@ -1,5 +1,5 @@
 {
- "offset": 857455366,
+ "offset": 857455392,
  "pending_comments": {
   "6476": 709
  },
@@ -542,11 +542,29 @@
    "forward_origin": {
     "message_id": 6934
    }
+  },
+  "6946": {
+   "chat": {
+    "id": -1003224722462
+   },
+   "message_id": 26207,
+   "forward_origin": {
+    "message_id": 6946
+   }
+  },
+  "6947": {
+   "chat": {
+    "id": -1003224722462
+   },
+   "message_id": 26208,
+   "forward_origin": {
+    "message_id": 6947
+   }
   }
  },
  "fast_job_id": 8850719,
  "mode": "worker",
- "fast_off_at": 1796626634,
+ "fast_off_at": 1796630436,
  "commands_v": 2,
  "dates_sig": "40362f484adee5109df795e6e1eb5eb5"
 }
