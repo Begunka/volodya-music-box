@@ -15943,5 +15943,23 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/6924"
+ },
+ {
+  "title": "After the Magic",
+  "artist": "Parannoul",
+  "date": "2023-01-28",
+  "tracks": 10,
+  "year": "2023",
+  "id": 770,
+  "added": "2026-12-07T06:30:04",
+  "genres": [
+   "Rock"
+  ],
+  "styles": [
+   "Shoegaze"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
