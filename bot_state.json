@@ -1,5 +1,5 @@
 {
- "offset": 857455443,
+ "offset": 857455444,
  "pending_comments": {
   "6476": 709
  },
@@ -46,13 +46,7 @@
  },
  "scan_pos": 6571,
  "diary_chat_id": -1004301042892,
- "orphans": {
-  "thealanparsonsproject|eyeinthesky": {
-   "post_id": 6948,
-   "chat_id": -1003224722462,
-   "comment_id": 26237
-  }
- },
+ "orphans": {},
  "group_copies": {
   "6282": {
    "chat": {

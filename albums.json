@@ -15962,5 +15962,27 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/6935"
+ },
+ {
+  "title": "Eye In The Sky",
+  "artist": "The Alan Parsons Project",
+  "date": "1985-07-01",
+  "tracks": 10,
+  "year": "1982",
+  "id": 771,
+  "added": "2026-12-07T10:10:04",
+  "genres": [
+   "Rock"
+  ],
+  "styles": [
+   "Soft Rock",
+   "Pop Rock",
+   "Classic Rock"
+  ],
+  "genre_src": "discogs",
+  "reissue_year": "1985",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/6948"
  }
 ]
