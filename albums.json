@@ -15984,5 +15984,24 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/6948"
+ },
+ {
+  "title": "Heart Of The Universe",
+  "artist": "Ton Scherpenzeel",
+  "date": "2014-12-12",
+  "tracks": 10,
+  "year": "1984",
+  "id": 772,
+  "added": "2026-12-07T11:37:14",
+  "genres": [
+   "Electronic"
+  ],
+  "styles": [
+   "Synth-pop"
+  ],
+  "genre_src": "discogs",
+  "reissue_year": "2014",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
