@@ -1,5 +1,5 @@
 {
- "offset": 857455457,
+ "offset": 857455471,
  "pending_comments": {
   "6476": 709
  },
@@ -568,6 +568,15 @@
    "message_id": 26238,
    "forward_origin": {
     "message_id": 6959
+   }
+  },
+  "6967": {
+   "chat": {
+    "id": -1003224722462
+   },
+   "message_id": 26256,
+   "forward_origin": {
+    "message_id": 6967
    }
   }
  },
