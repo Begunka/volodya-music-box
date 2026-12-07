@@ -16003,5 +16003,24 @@
   "reissue_year": "2014",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "Visions Of The Third Eye",
+  "artist": "New Life Trio",
+  "date": "1980-01-01",
+  "tracks": 6,
+  "year": "1980",
+  "id": 773,
+  "added": "2026-12-07T13:59:30",
+  "genres": [
+   "Jazz"
+  ],
+  "styles": [
+   "Free Jazz",
+   "Spiritual Jazz"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
