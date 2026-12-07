@@ -16046,5 +16046,28 @@
   ],
   "genre_src": "itunes",
   "genre_tried": 1796656724
+ },
+ {
+  "title": "Loverboy",
+  "artist": "Ariel Pink",
+  "date": "2006-09-30",
+  "tracks": 17,
+  "year": "2002",
+  "id": 775,
+  "added": "2026-12-07T18:05:10",
+  "genres": [
+   "Rock",
+   "Pop"
+  ],
+  "styles": [
+   "Avantgarde",
+   "Lo-Fi",
+   "Hypnagogic pop"
+  ],
+  "genre_src": "discogs",
+  "year_src": "discography",
+  "reissue_year": "2006",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
