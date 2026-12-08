@@ -16113,5 +16113,24 @@
   "genre_src": "discogs",
   "year_checked": true,
   "disco_v": 2
+ },
+ {
+  "title": "Milestones",
+  "artist": "Miles Davis",
+  "date": "2012-01-04",
+  "tracks": 9,
+  "year": "1958",
+  "id": 778,
+  "added": "2026-12-08T20:02:02",
+  "genres": [
+   "Jazz"
+  ],
+  "styles": [
+   "Post Bop"
+  ],
+  "genre_src": "discogs",
+  "reissue_year": "2012",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
