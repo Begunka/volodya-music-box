@@ -16069,5 +16069,26 @@
   "reissue_year": "2006",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "Epsilon In Malaysian Pale",
+  "artist": "Edgar Froese",
+  "date": "2025-06-20",
+  "tracks": 2,
+  "year": "1975",
+  "id": 776,
+  "added": "2026-12-08T09:01:45",
+  "genres": [
+   "Electronic"
+  ],
+  "styles": [
+   "Berlin-School",
+   "Ambient"
+  ],
+  "genre_src": "discogs",
+  "reissue_year": "2025",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/6972"
  }
 ]
