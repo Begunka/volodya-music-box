@@ -16099,6 +16099,17 @@
   "year": "1974",
   "id": 777,
   "added": "2026-12-08T17:14:06",
-  "cover_ext": "webp"
+  "cover_ext": "webp",
+  "genres": [
+   "Jazz",
+   "Rock"
+  ],
+  "styles": [
+   "Jazz-Rock",
+   "Fusion",
+   "Jazz-Funk",
+   "Prog Rock"
+  ],
+  "genre_src": "discogs"
  }
 ]
