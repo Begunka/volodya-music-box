@@ -16110,6 +16110,8 @@
    "Jazz-Funk",
    "Prog Rock"
   ],
-  "genre_src": "discogs"
+  "genre_src": "discogs",
+  "year_checked": true,
+  "disco_v": 2
  }
 ]
