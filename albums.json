@@ -16090,5 +16090,16 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/6972"
+ },
+ {
+  "title": "Sea Son",
+  "date": "1974",
+  "tracks": 9,
+  "artist": null,
+  "needs_fix": true,
+  "year": "1974",
+  "id": 777,
+  "added": "2026-12-08T17:14:06",
+  "cover_ext": "webp"
  }
 ]
