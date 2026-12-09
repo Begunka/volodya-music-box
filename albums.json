@@ -16132,5 +16132,25 @@
   "reissue_year": "2012",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "Rainfall",
+  "artist": "Louis Philippe & Dean Brodrick",
+  "date": "1991-11-16",
+  "tracks": 14,
+  "year": "1991",
+  "id": 779,
+  "added": "2026-12-09T13:11:48",
+  "genres": [
+   "Pop"
+  ],
+  "styles": [
+   "Baroque Pop",
+   "Sunshine Pop"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7005"
  }
 ]
