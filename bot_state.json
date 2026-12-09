@@ -1,5 +1,5 @@
 {
- "offset": 857456189,
+ "offset": 857456220,
  "pending_comments": {
   "6476": 709
  },
@@ -595,6 +595,33 @@
    "message_id": 26647,
    "forward_origin": {
     "message_id": 6975
+   }
+  },
+  "7002": {
+   "chat": {
+    "id": -1003224722462
+   },
+   "message_id": 26949,
+   "forward_origin": {
+    "message_id": 7002
+   }
+  },
+  "7003": {
+   "chat": {
+    "id": -1003224722462
+   },
+   "message_id": 26950,
+   "forward_origin": {
+    "message_id": 7003
+   }
+  },
+  "7004": {
+   "chat": {
+    "id": -1003224722462
+   },
+   "message_id": 26951,
+   "forward_origin": {
+    "message_id": 7004
    }
   }
  },
