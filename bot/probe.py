@@ -43,7 +43,18 @@ def main():
     a = next(x for x in json.loads((ROOT / "albums.json").read_text(encoding="utf-8")) if x["id"] == aid)
     import os
     E.DISCOGS_TOKEN = os.environ.get("DISCOGS_TOKEN") or None
-    names = [a["artist"]] + sys.argv[2:]
+    rels = [x[2:] for x in sys.argv[2:] if x.startswith("r:")]
+    names = [a["artist"]] + [x for x in sys.argv[2:] if not x.startswith("r:")]
+    for rid in rels:   # «r:123» — показать релиз Discogs и его мастер
+        r = dg(f"releases/{rid}")
+        print(f"релиз {rid}:", r.get("title"), r.get("year"), r.get("released"), r.get("genres"), r.get("styles"),
+              "мастер", r.get("master_id"), "|", (r.get("notes") or "")[:400].replace("\n", " "))
+        if r.get("master_id"):
+            m = dg(f"masters/{r['master_id']}")
+            print("  мастер:", m.get("title"), m.get("year"))
+            v = dg(f"masters/{r['master_id']}/versions", per_page=20, sort="released")
+            print("  версии:", [(x.get("title"), x.get("released"), x.get("format")) for x in v.get("versions", [])])
+        return
     print(f"№{aid}: {a['artist']} — {a['title']} ({a.get('year')})")
     for v in E.spaced(E.first_artist(a["artist"])):
         d = mb("artist/?fmt=json&limit=10&query=" + urllib.parse.quote(f'artist:"{v}" OR alias:"{v}"'))
