@@ -3136,8 +3136,8 @@
   "id": 152,
   "added": "2026-04-18T19:37:16",
   "cover_ext": "webp",
-  "year_tried": 1794849502,
-  "disco_v": 2,
+  "year_tried": 1797053053,
+  "disco_v": 3,
   "genres": [
    "Rock",
    "Jazz"
@@ -3761,7 +3761,7 @@
   "added": "2026-04-18T19:37:17",
   "post_url": "https://t.me/volodyamusicbox/1651",
   "cover_ext": "webp",
-  "year_tried": 1794849502,
+  "year_tried": 1797053053,
   "genres": [
    "Jazz"
   ],
@@ -3771,7 +3771,7 @@
   ],
   "genre_src": "artist",
   "genre_tried": 1794768321,
-  "disco_v": 2
+  "disco_v": 3
  },
  {
   "title": "Metal Machine Music",
