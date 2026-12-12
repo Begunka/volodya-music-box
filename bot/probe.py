@@ -38,7 +38,25 @@ def mb(path):
         return {}
 
 
+def editions():
+    """Сухой прогон lookup_edition по альбомам без подтверждённого года."""
+    import os
+    E.DISCOGS_TOKEN = os.environ.get("DISCOGS_TOKEN") or None
+    al = json.loads((ROOT / "albums.json").read_text(encoding="utf-8"))
+    todo = [a for a in al if not a.get("year_checked") and a.get("artist") and not a["title"].startswith("http")]
+    for a in sorted(todo, key=lambda a: -a["id"]):
+        print(f"\n№{a['id']} {a['artist']} — {a['title']} | пост {a.get('date')} треков {a.get('tracks')}")
+        try:
+            r = E.lookup_edition(a["artist"], a.get("date"), a.get("tracks"))
+        except Exception as e:
+            r = None
+            print("  ошибка", str(e)[:60])
+        print("  =>", r and (r[1], r[2], r[3], r[4]))
+
+
 def main():
+    if sys.argv[1] == "all":
+        return editions()
     aid = int(sys.argv[1])
     a = next(x for x in json.loads((ROOT / "albums.json").read_text(encoding="utf-8")) if x["id"] == aid)
     import os

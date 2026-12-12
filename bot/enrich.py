@@ -208,6 +208,68 @@ def lookup_discography(artist, title):
     return best
 
 
+def _days(a, b):
+    """Разница дат «ГГГГ-ММ-ДД» в днях; неполная дата Discogs («2013-00-00», «2013») — None."""
+    import datetime
+    a, b = (re.sub(r"-00$", "-15", x or "") for x in (a, b))   # известен только месяц — середина месяца
+    try:
+        return abs((datetime.date.fromisoformat(a) - datetime.date.fromisoformat(b)).days)
+    except (ValueError, TypeError):
+        return None
+
+
+def lookup_edition(artist, date, tracks, log=print):
+    """Альбом по изданию из поста, когда название в базе другое (перевод, иная письменность):
+    «Hikisin Guitar Melody…» в Discogs — «히키-申 키타-멜로듸». Ищем издания исполнителя
+    в год из поста; подходит издание с тем же числом треков и датой выхода не дальше
+    45 дней от даты поста. Нужно ровно одно такое — иначе это может быть переиздание
+    другого альбома того же года. Возвращает (score, год мастера, название, жанры, стили, обложка)."""
+    if not DISCOGS_TOKEN or not tracks or not re.fullmatch(r"\d{4}-\d\d-\d\d", date or ""):
+        return None
+    try:
+        from genres import is_various
+        if is_various(artist):
+            return None
+    except ImportError:
+        pass
+    for name in dict.fromkeys([first_artist(artist)] + artist_variants(artist)[:2]):
+        q = urllib.parse.urlencode({"type": "release", "artist": name, "year": date[:4], "per_page": 50, "token": DISCOGS_TOKEN})
+        data = get_json("https://api.discogs.com/database/search?" + q)
+        time.sleep(1.1)
+        res = [r for r in data.get("results", []) if similar(_dg_artist(r)[0], name) >= 0.6]
+        if not res:
+            continue
+        hits, seen = {}, set()
+        for r in res:
+            key = r.get("master_id") or ("r", r["id"])
+            if key in seen or len(seen) >= 8:
+                continue
+            seen.add(key)
+            rel = get_json(f"https://api.discogs.com/releases/{r['id']}?token={DISCOGS_TOKEN}")
+            time.sleep(1.1)
+            n = sum(1 for t in rel.get("tracklist", []) if t.get("type_", "track") == "track")
+            d = _days(rel.get("released"), date)
+            log(f"   издание {rel.get('title')!r} {rel.get('released')} треков {n}")
+            if n == tracks and d is not None and d <= 45:
+                hits[key] = rel
+        if len(hits) != 1:
+            if hits:
+                log(f"  по изданию: подходят {len(hits)} разных альбома — не беру")
+            return None
+        key, rel = next(iter(hits.items()))
+        year, title, genres, styles = str(rel.get("year") or ""), rel.get("title", ""), rel.get("genres", []), rel.get("styles", [])
+        if isinstance(key, int):
+            m = get_json(f"https://api.discogs.com/masters/{key}?token={DISCOGS_TOKEN}")
+            time.sleep(1.1)
+            year = str(m.get("year") or year)
+            genres, styles = m.get("genres") or genres, m.get("styles") or styles
+        if not re.fullmatch(r"\d{4}", year) or year == "0" or year > date[:4]:
+            return None
+        cover = (rel.get("images") or [{}])[0].get("uri")
+        return (1.0, year, title, genres, styles, cover)
+    return None
+
+
 def spotify_title(url):
     data = get_json("https://open.spotify.com/oembed?url=" + urllib.parse.quote(url, safe=""))
     return data.get("title")
@@ -348,10 +410,23 @@ def enrich(album, discogs_token=None, albums=None):
         except Exception as e:
             ds = None
             print("  дискография:", e)
+        ed = None
+        if not ds:
+            # и там нет — ищем издание из поста (год, число треков, дата выхода)
+            try:
+                ed = lookup_edition(artist, album.get("date"), album.get("tracks"))
+            except Exception as e:
+                print("  издание:", e)
         if ds:
             print(f"  нашлось в дискографии: «{ds[2]}», {ds[1]}")
             album["year_src"] = "discography"
             found = [ds[1]]
+        elif ed:
+            print(f"  нашлось по изданию: «{ed[2]}», {ed[1]}")
+            album["year_src"] = "edition"
+            found = [ed[1]]
+            if ed[3] and ed[4] and album.get("genre_src") != "manual":
+                album["genres"], album["styles"], album["genre_src"] = ed[3], ed[4], "discogs"
         else:
             # не нашёлся и там: если исполнитель выпускался задолго до года из поста,
             # год из поста скорее всего от переиздания — отмечаем для владельца

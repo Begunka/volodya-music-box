@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       id:
-        description: "Номер альбома"
+        description: "Номер альбома или all (сухой прогон поиска по изданию)"
         required: true
       names:
         description: "Другие написания исполнителя (через |), можно пусто"
@@ -17,7 +17,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
