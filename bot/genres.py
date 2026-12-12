@@ -415,7 +415,7 @@ def discogs_artist(artist):
     """Релизы исполнителя в Discogs: самые частые жанры и стили."""
     if not E.DISCOGS_TOKEN:
         return None
-    names = [E.first_artist(artist)] + E.artist_variants(artist)[:1]
+    names = [E.first_artist(artist)] + E.artist_variants(artist)[:2]
     for name in names:
         params = urllib.parse.urlencode({"type": "release", "artist": name, "per_page": 50, "token": E.DISCOGS_TOKEN})
         data = E.get_json("https://api.discogs.com/database/search?" + params)

@@ -41,6 +41,8 @@ def mb(path):
 def main():
     aid = int(sys.argv[1])
     a = next(x for x in json.loads((ROOT / "albums.json").read_text(encoding="utf-8")) if x["id"] == aid)
+    import os
+    E.DISCOGS_TOKEN = os.environ.get("DISCOGS_TOKEN") or None
     names = [a["artist"]] + sys.argv[2:]
     print(f"№{aid}: {a['artist']} — {a['title']} ({a.get('year')})")
     print("MB варианты имени:", E.artist_variants(a["artist"]))
@@ -53,6 +55,13 @@ def main():
         for params in ({"type": "artist", "q": name}, {"type": "release", "artist": name}, {"type": "release", "q": name}):
             d = dg("database/search", per_page=10, **params)
             print(f" DG {params}:", [(r.get("title"), r.get("year"), r.get("id")) for r in d.get("results", [])[:10]])
+    import genres as G
+    print("\nжанры по исполнителю:", G.discogs_artist(a["artist"]))
+    disco = E.discography(a["artist"])
+    print("дискография:", len(disco), "записей")
+    for t, y in sorted(disco, key=lambda x: -E.title_match(a["title"], x[0]))[:15]:
+        print(f"   {E.title_match(a['title'], t):.2f} {y} {t}")
+    print("год по дискографии:", E.lookup_discography(a["artist"], a["title"]))
     d = dg("database/search", per_page=10, q=a["title"])
     print("\n DG по названию:", [(r.get("title"), r.get("year"), r.get("type")) for r in d.get("results", [])[:10]])
 

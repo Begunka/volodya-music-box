@@ -218,32 +218,75 @@ def spotify_title(url):
 _variants = {}
 
 
+VOW = set("aeiouy")
+
+
+def spaced(name):
+    """Слитно записанные слоги восточноазиатских имён: «Shin Joonghyun» → «Shin Joong Hyun».
+    В базах такие имена почти всегда раздельно, а поиск Discogs по слитному не находит ничего.
+    Слово режется на границе слогов (согласная + гласная после гласной или n/ng/m/l/k);
+    варианты лишь кандидаты — artist_variants оставляет только подтверждённые MusicBrainz."""
+    words = name.split()
+    if not 1 <= len(words) <= 3 or not all(re.fullmatch(r"[A-Za-z]+", w) for w in words):
+        return []
+    out = []
+    for k, w in enumerate(words):
+        lw = w.lower()
+        if len(lw) < 6:
+            continue
+        for i in range(2, len(lw) - 2):
+            a, b, c = lw[i - 1], lw[i], lw[i + 1]
+            if b in VOW or c not in VOW | {"w"} or not (a in VOW or a in "nmlkg"):
+                continue
+            left, right = w[:i], w[i:]
+            if not (set(left.lower()) & VOW and set(right.lower()) & VOW):
+                continue
+            out.append((abs(len(left) - len(right)), " ".join(words[:k] + [left, right[0].upper() + right[1:]] + words[k + 1:])))
+    # ближе к середине слова — вероятнее граница слогов
+    return [v for _, v in sorted(out)[:4]]
+
+
+def _mb_names(name):
+    """Имена исполнителя в MusicBrainz (имя, сортировочное, псевдонимы), если имя найдено уверенно."""
+    time.sleep(1.1)
+    data = get_json("https://musicbrainz.org/ws/2/artist/?fmt=json&limit=3&query=" +
+                    urllib.parse.quote(f'artist:"{name}" OR alias:"{name}"'))
+    found = []
+    for ar in data.get("artists", []):
+        if ar.get("score", 0) < 90:
+            continue
+        names = [ar.get("name", ""), ar.get("sort-name", "")] + [x.get("name", "") for x in ar.get("aliases", [])]
+        if any(similar(n, name) >= 0.9 for n in names):
+            found += names
+    return found
+
+
 def artist_variants(artist):
-    """Другие написания исполнителя по MusicBrainz: Aquarium → Аквариум, Kino → Кино и т.п.
-    Базы часто знают группу только под родным именем, поэтому, если поиск
-    по имени из поста ничего не дал, пробуем эти варианты."""
+    """Другие написания исполнителя по MusicBrainz: Aquarium → Аквариум, Kino → Кино,
+    Shin Joonghyun → Shin Joong Hyun / 신중현 и т.п. Базы часто знают исполнителя
+    под другим написанием, поэтому, если поиск по имени из поста ничего не дал,
+    пробуем эти варианты."""
     key = norm(artist)
     if key in _variants:
         return _variants[key]
     out = []
     try:
         name = first_artist(artist).replace('"', "")
-        time.sleep(1.1)
-        data = get_json("https://musicbrainz.org/ws/2/artist/?fmt=json&limit=3&query=" +
-                        urllib.parse.quote(f'artist:"{name}" OR alias:"{name}"'))
-        for ar in data.get("artists", []):
-            if ar.get("score", 0) < 90:
-                continue
-            names = [ar.get("name", ""), ar.get("sort-name", "")] + [x.get("name", "") for x in ar.get("aliases", [])]
-            if not any(similar(n, name) >= 0.9 for n in names):
-                continue
-            for n in names:
-                if n and norm(n) != key and norm(n) not in map(norm, out) and "," not in n:
-                    out.append(n)
+        found = _mb_names(name)
+        if not found:
+            for v in spaced(name):
+                found = _mb_names(v)
+                if found:
+                    out.append(v)
+                    break
+        for n in found:
+            if n and norm(n) != key and norm(n) not in map(norm, out) and "," not in n:
+                out.append(n)
     except Exception as e:
         print("  MusicBrainz (имена):", e)
-    # кириллица вперёд: если в посте латиница, то не нашлось именно из-за неё
-    out.sort(key=lambda n: not re.search("[а-яё]", n, re.I))
+    # кириллица вперёд: если в посте латиница, то не нашлось именно из-за неё;
+    # потом латиница — по иероглифам и хангылю Discogs ищет хуже
+    out.sort(key=lambda n: (not re.search("[а-яё]", n, re.I), not re.fullmatch(r"[\w\s.'&-]+", n, re.A)))
     _variants[key] = out[:3]
     return _variants[key]
 
