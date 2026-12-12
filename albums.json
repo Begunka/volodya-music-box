@@ -11820,7 +11820,7 @@
   "id": 572,
   "added": "2026-10-04T17:15:00",
   "cover_ext": "webp",
-  "year_tried": 1794847557,
+  "year_tried": 1797050175,
   "genres": [
    "Electronic"
   ],
@@ -11829,7 +11829,7 @@
   ],
   "genre_src": "artist",
   "genre_tried": 1794766580,
-  "disco_v": 2,
+  "disco_v": 3,
   "year_suspect": "1995"
  },
  {
@@ -11842,7 +11842,7 @@
   "added": "2026-10-04T23:45:58",
   "post_url": "https://t.me/volodyamusicbox/5750",
   "cover_ext": "webp",
-  "year_tried": 1794847477,
+  "year_tried": 1797050175,
   "genres": [
    "Classical"
   ],
@@ -11850,7 +11850,8 @@
   "styles": [
    "Romantic"
   ],
-  "disco_v": 2
+  "disco_v": 3,
+  "year_suspect": "1988"
  },
  {
   "title": "Revolutionary Pekinese Opera",
