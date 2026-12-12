@@ -13532,8 +13532,8 @@
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/2399",
   "title_full": "Spacemen, The 1966 - (ザ・スペイスメン) - Cherry Viewing A Go Go (桜音頭a Gogo!) (0000) () [Vinyl 0-44]",
-  "year_tried": 1794846265,
-  "disco_v": 2,
+  "year_tried": 1797048734,
+  "disco_v": 3,
   "genres": [
    "Rock",
    "Folk, World, & Country"
@@ -13639,8 +13639,8 @@
   "added": "2026-04-17T15:45:25",
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/2991",
-  "year_tried": 1794846075,
-  "disco_v": 2,
+  "year_tried": 1797048734,
+  "disco_v": 3,
   "genres": [
    "Jazz",
    "Pop"
@@ -16158,7 +16158,7 @@
   "artist": "Shin Joonghyun",
   "date": "2013-10-20",
   "tracks": 12,
-  "year": "2013",
+  "year": "1963",
   "id": 780,
   "added": "2026-12-10T16:37:05",
   "cover_ext": "webp",
@@ -16169,10 +16169,13 @@
    "Rock"
   ],
   "styles": [
-   "Psychedelic Rock",
-   "K-Rock"
+   "Rock & Roll",
+   "K-Rock",
+   "Twist"
   ],
-  "genre_src": "artist",
-  "year_suspect": "1963"
+  "genre_src": "manual",
+  "reissue_year": "2013",
+  "year_src": "manual",
+  "year_checked": true
  }
 ]
