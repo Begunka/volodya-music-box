@@ -229,7 +229,7 @@ def lookup_edition(artist, title, date, tracks, log=print):
     """Альбом по изданию из поста, когда название в базе другое (перевод, иная письменность):
     «Hikisin Guitar Melody…» в Discogs — «히키-申 키타-멜로듸». Ищем издания исполнителя
     в год из поста; подходит издание с тем же числом треков и датой выхода не дальше
-    45 дней от даты поста. Нужно ровно одно такое — иначе это может быть переиздание
+    45 дней от даты поста (если Discogs знает только год — достаточно года). Нужно ровно одно такое — иначе это может быть переиздание
     другого альбома того же года. Если оба названия латиницей и не похожи — это другой альбом.
     Возвращает (score, год мастера, название, жанры, стили, обложка)."""
     # синглы и EP по числу треков не различить: у Inoyama Land в 2020-м четыре сингла по одному треку
@@ -261,7 +261,11 @@ def lookup_edition(artist, title, date, tracks, log=print):
             n = sum(1 for t in rel.get("tracklist", []) if t.get("type_", "track") == "track")
             d = _days(rel.get("released"), date)
             log(f"   издание {rel.get('title')!r} {rel.get('released')} треков {n}")
-            if n == tracks and d is not None and d <= 45 and (cross_script(title, rel.get("title")) or title_match(title, rel.get("title", "")) >= 0.6):
+            cross = cross_script(title, rel.get("title"))
+            # у Discogs дата издания часто только годом («2013») — тогда хватает года, но лишь
+            # при названиях в разных письменностях: латиница с латиницей так не сопоставляется
+            near = d <= 45 if d is not None else cross
+            if n == tracks and near and (cross or title_match(title, rel.get("title", "")) >= 0.6):
                 hits[key] = rel
         if not hits:
             continue
