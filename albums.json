@@ -268,7 +268,7 @@
   "id": 13,
   "added": "2026-04-18T19:37:09",
   "cover_ext": "webp",
-  "year_tried": 1794849786,
+  "year_tried": 1797053436,
   "genres": [
    "Electronic"
   ],
@@ -277,7 +277,7 @@
   ],
   "genre_src": "artist",
   "genre_tried": 1794768680,
-  "disco_v": 2
+  "disco_v": 3
  },
  {
   "title": "The Dark Side of the Moon",
@@ -391,8 +391,8 @@
   "id": 19,
   "added": "2026-04-18T19:37:09",
   "cover_ext": "webp",
-  "year_tried": 1794849786,
-  "disco_v": 2,
+  "year_tried": 1797053436,
+  "disco_v": 3,
   "genres": [
    "Rock"
   ],
