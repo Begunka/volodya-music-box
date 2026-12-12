@@ -14193,7 +14193,6 @@
   "id": 690,
   "added": "2026-11-15T09:38:27",
   "cover_ext": "webp",
-  "year_tried": 1794845939,
   "genres": [
    "Rock"
   ],
@@ -14202,7 +14201,8 @@
   ],
   "genre_src": "artist",
   "genre_tried": 1794764621,
-  "disco_v": 2
+  "disco_v": 3,
+  "year_checked": true
  },
  {
   "title": "In The Region Of The Summer Stars",
@@ -14354,15 +14354,15 @@
   "id": 698,
   "added": "2026-11-17T05:11:05",
   "cover_ext": "webp",
-  "year_tried": 1794892303,
-  "disco_v": 2,
+  "year_tried": 1797048374,
+  "disco_v": 3,
   "genres": [
    "Electronic"
   ],
   "styles": [
    "Leftfield"
   ],
-  "genre_src": "itunes",
+  "genre_src": "artist",
   "genre_tried": 1794892343
  },
  {
