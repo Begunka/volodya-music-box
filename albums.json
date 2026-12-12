@@ -12181,13 +12181,13 @@
   "added": "2026-10-13T23:59:21",
   "post_url": "https://t.me/volodyamusicbox/5918",
   "cover_ext": "webp",
-  "year_tried": 1794847152,
+  "year_tried": 1797049633,
   "genres": [
    "Electronic"
   ],
   "genre_src": "artist",
   "genre_tried": 1796651383,
-  "disco_v": 2
+  "disco_v": 3
  },
  {
   "title": "The Lost Tapes",
@@ -12224,7 +12224,7 @@
   "added": "2026-10-15T13:49:11",
   "post_url": "https://t.me/volodyamusicbox/5925",
   "cover_ext": "webp",
-  "year_tried": 1794846975,
+  "year_tried": 1797049633,
   "genres": [
    "Rock",
    "Pop"
@@ -12236,7 +12236,7 @@
   ],
   "genre_src": "artist",
   "genre_tried": 1794766154,
-  "disco_v": 2
+  "disco_v": 3
  },
  {
   "title": "Illinois",
