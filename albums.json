@@ -6151,7 +6151,7 @@
   "id": 297,
   "added": "2026-04-18T19:39:30",
   "cover_ext": "webp",
-  "year_tried": 1794848884,
+  "year_tried": 1797051974,
   "genres": [
    "Pop"
   ],
@@ -6162,7 +6162,7 @@
   ],
   "genre_src": "artist",
   "genre_tried": 1794767774,
-  "disco_v": 2
+  "disco_v": 3
  },
  {
   "title": "Begin",
@@ -6336,7 +6336,7 @@
   "added": "2026-04-22T10:28:22",
   "post_url": "https://t.me/volodyamusicbox/2735",
   "cover_ext": "webp",
-  "year_tried": 1794848776,
+  "year_tried": 1797051974,
   "genres": [
    "Rock",
    "Folk, World, & Country"
@@ -6346,7 +6346,7 @@
    "Beat"
   ],
   "genre_src": "manual",
-  "disco_v": 2
+  "disco_v": 3
  },
  {
   "title": "Вокально-инструментальный ансамбль \"Иверия\"",
