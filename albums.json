@@ -16179,5 +16179,27 @@
   "reissue_year": "2013",
   "year_src": "manual",
   "year_checked": true
+ },
+ {
+  "title": "There's a Riot Goin' On",
+  "artist": "Sly & The Family Stone",
+  "date": "2015-05-28",
+  "tracks": 12,
+  "year": "1971",
+  "id": 781,
+  "added": "2026-12-12T09:20:21",
+  "genres": [
+   "Funk / Soul"
+  ],
+  "styles": [
+   "Rhythm & Blues",
+   "Soul",
+   "Funk"
+  ],
+  "genre_src": "discogs",
+  "reissue_year": "2015",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7022"
  }
 ]
