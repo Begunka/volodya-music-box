@@ -45,6 +45,9 @@ def main():
     E.DISCOGS_TOKEN = os.environ.get("DISCOGS_TOKEN") or None
     names = [a["artist"]] + sys.argv[2:]
     print(f"№{aid}: {a['artist']} — {a['title']} ({a.get('year')})")
+    for v in E.spaced(E.first_artist(a["artist"])):
+        d = mb("artist/?fmt=json&limit=10&query=" + urllib.parse.quote(f'artist:"{v}" OR alias:"{v}"'))
+        print(f" слоги «{v}»:", [(x.get("name"), x.get("score"), [y.get("name") for y in x.get("aliases", [])][:4]) for x in d.get("artists", [])])
     print("MB варианты имени:", E.artist_variants(a["artist"]))
     for name in names:
         print(f"\n== {name}")
