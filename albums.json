@@ -4110,8 +4110,8 @@
   "added": "2026-04-18T19:37:41",
   "post_url": "https://t.me/volodyamusicbox/1831",
   "cover_ext": "webp",
-  "year_tried": 1794849320,
-  "disco_v": 2,
+  "year_tried": 1797052873,
+  "disco_v": 3,
   "genres": [
    "Rock"
   ],
@@ -4215,7 +4215,7 @@
   "id": 206,
   "added": "2026-04-18T19:37:41",
   "cover_ext": "webp",
-  "year_tried": 1794849210,
+  "year_tried": 1797052873,
   "genres": [
    "Rock",
    "Blues"
@@ -4225,7 +4225,7 @@
   ],
   "genre_src": "artist",
   "genre_tried": 1794768134,
-  "disco_v": 2
+  "disco_v": 3
  },
  {
   "title": "Lord of the Rings",
