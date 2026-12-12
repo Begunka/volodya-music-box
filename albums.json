@@ -6943,8 +6943,8 @@
   "added": "2026-05-04T11:45:30",
   "post_url": "https://t.me/volodyamusicbox/4914",
   "cover_ext": "webp",
-  "year_tried": 1794848604,
-  "disco_v": 2,
+  "year_tried": 1797051433,
+  "disco_v": 3,
   "genres": [
    "Electronic"
   ],
@@ -7560,7 +7560,7 @@
   "added": "2026-05-22T21:17:48",
   "post_url": "https://t.me/volodyamusicbox/3661",
   "cover_ext": "webp",
-  "year_tried": 1794848497,
+  "year_tried": 1797051433,
   "genres": [
    "Pop"
   ],
@@ -7571,7 +7571,7 @@
   ],
   "genre_src": "artist",
   "genre_tried": 1794767234,
-  "disco_v": 2
+  "disco_v": 3
  },
  {
   "title": "Cryptic Crunch",
