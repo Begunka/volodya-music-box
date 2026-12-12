@@ -7706,7 +7706,6 @@
   "added": "2026-05-25T12:06:54",
   "post_url": "https://t.me/volodyamusicbox/3717",
   "cover_ext": "webp",
-  "year_tried": 1794848497,
   "genres": [
    "Electronic",
    "Pop"
@@ -7717,7 +7716,9 @@
   ],
   "genre_src": "manual",
   "genre_tried": 1794767234,
-  "disco_v": 2
+  "disco_v": 3,
+  "year_src": "discography",
+  "year_checked": true
  },
  {
   "title": "Malesch",
@@ -8105,7 +8106,7 @@
   "id": 391,
   "added": "2026-06-07T02:45:40",
   "cover_ext": "webp",
-  "year_tried": 1794848429,
+  "year_tried": 1797051253,
   "genres": [
    "Stage & Screen"
   ],
@@ -8114,7 +8115,7 @@
   ],
   "genre_src": "artist",
   "genre_tried": 1794767055,
-  "disco_v": 2,
+  "disco_v": 3,
   "year_suspect": "1978"
  },
  {
