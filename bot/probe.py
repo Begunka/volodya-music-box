@@ -47,7 +47,7 @@ def editions():
     for a in sorted(todo, key=lambda a: -a["id"]):
         print(f"\n№{a['id']} {a['artist']} — {a['title']} | пост {a.get('date')} треков {a.get('tracks')}")
         try:
-            r = E.lookup_edition(a["artist"], a.get("date"), a.get("tracks"))
+            r = E.lookup_edition(a["artist"], a["title"], a.get("date"), a.get("tracks"))
         except Exception as e:
             r = None
             print("  ошибка", str(e)[:60])
