@@ -249,14 +249,15 @@ def spaced(name):
 def _mb_names(name):
     """Имена исполнителя в MusicBrainz (имя, сортировочное, псевдонимы), если имя найдено уверенно."""
     time.sleep(1.1)
-    data = get_json("https://musicbrainz.org/ws/2/artist/?fmt=json&limit=3&query=" +
+    data = get_json("https://musicbrainz.org/ws/2/artist/?fmt=json&limit=5&query=" +
                     urllib.parse.quote(f'artist:"{name}" OR alias:"{name}"'))
     found = []
     for ar in data.get("artists", []):
-        if ar.get("score", 0) < 90:
-            continue
         names = [ar.get("name", ""), ar.get("sort-name", "")] + [x.get("name", "") for x in ar.get("aliases", [])]
-        if any(similar(n, name) >= 0.9 for n in names):
+        # группы «Имя and Questions» MusicBrainz ставит выше самого человека (у 신중현 — 77),
+        # поэтому точное совпадение псевдонима засчитываем и при низкой оценке
+        exact = any(norm(n) == norm(name) for n in names)
+        if (ar.get("score", 0) >= 90 or exact and ar.get("score", 0) >= 50) and any(similar(n, name) >= 0.9 for n in names):
             found += names
     return found
 
