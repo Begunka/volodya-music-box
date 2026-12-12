@@ -14,5 +14,6 @@
  "615": {"genres": ["Jazz", "Rock"], "styles": ["Jazz-Rock", "Fusion"]},
  "631": {"genres": ["Rock", "Pop"], "styles": ["Art Rock", "Pop Rock"]},
  "638": {"genres": ["Rock", "Folk, World, & Country"], "styles": ["Psychedelic Rock"]},
- "655": {"genres": ["Rock", "Folk, World, & Country"], "styles": ["Surf", "Beat"]}
+ "655": {"genres": ["Rock", "Folk, World, & Country"], "styles": ["Surf", "Beat"]},
+ "780": {"genres": ["Rock"], "styles": ["Rock & Roll", "K-Rock", "Twist"]}
 }
