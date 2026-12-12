@@ -5681,13 +5681,13 @@
   "added": "2026-04-18T19:37:41",
   "post_url": "https://t.me/volodyamusicbox/2888",
   "cover_ext": "webp",
-  "year_tried": 1794849034,
+  "year_tried": 1797052334,
   "genres": [
    "Electronic"
   ],
   "genre_src": "artist",
   "genre_tried": 1796651383,
-  "disco_v": 2
+  "disco_v": 3
  },
  {
   "title": "Sort Of",
@@ -5866,8 +5866,8 @@
   "added": "2026-04-18T19:37:47",
   "post_url": "https://t.me/volodyamusicbox/3097",
   "cover_ext": "webp",
-  "year_tried": 1794848964,
-  "disco_v": 2,
+  "year_tried": 1797052334,
+  "disco_v": 3,
   "genres": [
    "Pop",
    "Folk, World, & Country"
