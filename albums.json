@@ -5217,9 +5217,9 @@
   "id": 253,
   "added": "2026-04-18T19:37:41",
   "cover_ext": "webp",
-  "year_tried": 1794849108,
+  "year_tried": 1797052519,
   "genre_tried": 1796651383,
-  "disco_v": 2,
+  "disco_v": 3,
   "year_suspect": "2009"
  },
  {
@@ -5232,8 +5232,8 @@
   "added": "2026-04-18T19:37:41",
   "post_url": "https://t.me/volodyamusicbox/2508",
   "cover_ext": "webp",
-  "year_tried": 1794849034,
-  "disco_v": 2,
+  "year_tried": 1797052519,
+  "disco_v": 3,
   "genres": [
    "Classical"
   ],
