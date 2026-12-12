@@ -1,0 +1,61 @@
+"""Диагностика: что базы отвечают про альбом. Ничего не меняет.
+
+python bot/probe.py 780            — по номеру альбома
+python bot/probe.py 780 "Shin Jung Hyun"   — плюс другое написание исполнителя
+
+Печатает только найденные названия/имена/годы, без адресов запросов (в них токен).
+"""
+import json
+import sys
+import urllib.parse
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import enrich as E  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def dg(path, **params):
+    import os
+    import time
+    params["token"] = os.environ.get("DISCOGS_TOKEN", "")
+    time.sleep(1.1)
+    try:
+        return E.get_json("https://api.discogs.com/" + path + "?" + urllib.parse.urlencode(params))
+    except Exception as e:
+        print("   ошибка Discogs:", str(e)[:60])
+        return {}
+
+
+def mb(path):
+    import time
+    time.sleep(1.1)
+    try:
+        return E.get_json("https://musicbrainz.org/ws/2/" + path)
+    except Exception as e:
+        print("   ошибка MB:", str(e)[:60])
+        return {}
+
+
+def main():
+    aid = int(sys.argv[1])
+    a = next(x for x in json.loads((ROOT / "albums.json").read_text(encoding="utf-8")) if x["id"] == aid)
+    names = [a["artist"]] + sys.argv[2:]
+    print(f"№{aid}: {a['artist']} — {a['title']} ({a.get('year')})")
+    print("MB варианты имени:", E.artist_variants(a["artist"]))
+    for name in names:
+        print(f"\n== {name}")
+        for q in (f'artist:"{name}" OR alias:"{name}"', f"artist:({name})~ OR alias:({name})~"):
+            d = mb("artist/?fmt=json&limit=5&query=" + urllib.parse.quote(q))
+            print(f" MB [{q[:30]}…]:", [(x.get("name"), x.get("score"), [y.get("name") for y in x.get("aliases", [])][:5])
+                                        for x in d.get("artists", [])[:5]])
+        for params in ({"type": "artist", "q": name}, {"type": "release", "artist": name}, {"type": "release", "q": name}):
+            d = dg("database/search", per_page=10, **params)
+            print(f" DG {params}:", [(r.get("title"), r.get("year"), r.get("id")) for r in d.get("results", [])[:10]])
+    d = dg("database/search", per_page=10, q=a["title"])
+    print("\n DG по названию:", [(r.get("title"), r.get("year"), r.get("type")) for r in d.get("results", [])[:10]])
+
+
+if __name__ == "__main__":
+    main()

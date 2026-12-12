@@ -1,0 +1,33 @@
+name: Диагностика поиска
+
+# Только чтение: что Discogs и MusicBrainz отвечают про альбом. Ничего не коммитит.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Номер альбома"
+        required: true
+      names:
+        description: "Другие написания исполнителя (через |), можно пусто"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Спросить базы
+        env:
+          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+          ID: ${{ inputs.id }}
+          NAMES: ${{ inputs.names }}
+        run: |
+          IFS='|' read -ra extra <<< "$NAMES"
+          python bot/probe.py "$ID" "${extra[@]}"
