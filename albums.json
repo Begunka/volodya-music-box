@@ -5936,7 +5936,7 @@
   "id": 288,
   "added": "2026-04-18T19:39:30",
   "cover_ext": "webp",
-  "year_tried": 1794848964,
+  "year_tried": 1797052166,
   "genres": [
    "Rock"
   ],
@@ -5945,7 +5945,7 @@
   ],
   "genre_src": "artist",
   "genre_tried": 1794767774,
-  "disco_v": 2,
+  "disco_v": 3,
   "year_suspect": "1969"
  },
  {
@@ -5962,8 +5962,8 @@
   "added": "2026-04-18T19:39:30",
   "post_url": "https://t.me/volodyamusicbox/2472",
   "cover_ext": "webp",
-  "year_tried": 1794848884,
-  "disco_v": 2,
+  "year_tried": 1797052166,
+  "disco_v": 3,
   "genres": [
    "Pop",
    "Folk, World, & Country"
