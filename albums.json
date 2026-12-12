@@ -9236,7 +9236,7 @@
   "id": 445,
   "added": "2026-07-02T01:52:11",
   "cover_ext": "webp",
-  "year_tried": 1794848234,
+  "year_tried": 1797050894,
   "genres": [
    "Electronic"
   ],
@@ -9246,7 +9246,7 @@
   ],
   "genre_src": "manual",
   "genre_tried": 1794766872,
-  "disco_v": 2,
+  "disco_v": 3,
   "year_suspect": "1983"
  },
  {
@@ -9518,9 +9518,9 @@
   "id": 460,
   "added": "2026-07-09T03:18:18",
   "cover_ext": "webp",
-  "year_tried": 1794848056,
+  "year_tried": 1797050894,
   "genre_tried": 1796651383,
-  "disco_v": 2
+  "disco_v": 3
  },
  {
   "title": "On the Shore",
