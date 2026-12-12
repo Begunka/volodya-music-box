@@ -14941,8 +14941,8 @@
   "id": 724,
   "added": "2026-11-22T10:54:19",
   "cover_ext": "webp",
-  "year_tried": 1795344887,
-  "disco_v": 2,
+  "year_tried": 1797048200,
+  "disco_v": 3,
   "genres": [
    "Pop",
    "Stage & Screen"
@@ -14951,7 +14951,7 @@
    "Soundtrack",
    "Bollywood"
   ],
-  "genre_src": "discogs",
+  "genre_src": "artist",
   "genre_tried": 1795345034
  },
  {
@@ -15804,15 +15804,15 @@
   "id": 763,
   "added": "2026-12-05T14:51:22",
   "cover_ext": "webp",
-  "year_tried": 1796482314,
-  "disco_v": 2,
+  "year_tried": 1797048200,
+  "disco_v": 3,
   "genres": [
    "Electronic"
   ],
   "styles": [
    "Breakbeat"
   ],
-  "genre_src": "itunes",
+  "genre_src": "artist",
   "genre_tried": 1796482458
  },
  {
