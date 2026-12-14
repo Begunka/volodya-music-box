@@ -16201,5 +16201,24 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/7022"
+ },
+ {
+  "title": "High Llamas",
+  "artist": "Sean O'Hagan",
+  "date": "1990",
+  "tracks": 10,
+  "year": "1990",
+  "id": 782,
+  "added": "2026-12-14T14:37:15",
+  "genres": [
+   "Rock"
+  ],
+  "styles": [
+   "Indie Rock"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7036"
  }
 ]
