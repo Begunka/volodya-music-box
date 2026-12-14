@@ -16220,5 +16220,30 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/7036"
+ },
+ {
+  "title": "La Vie d'Artiste (Original Soundtrack)",
+  "artist": "Tim Gane",
+  "date": "2007-09-10",
+  "tracks": 45,
+  "year": "2007",
+  "id": 783,
+  "added": "2026-12-14T15:14:03",
+  "genres": [
+   "Electronic",
+   "Jazz",
+   "Pop",
+   "Stage & Screen"
+  ],
+  "styles": [
+   "Soundtrack",
+   "Novelty",
+   "Abstract",
+   "Downtempo"
+  ],
+  "genre_src": "discogs",
+  "year_src": "discography",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
