@@ -5000,6 +5000,11 @@
   "id": 243,
   "added": "2026-04-18T19:37:41",
   "cover_ext": "webp",
+  "genre_tried": 1797359957,
+  "year_src": "discography",
+  "reissue_year": "2006",
+  "year_checked": true,
+  "disco_v": 1,
   "genres": [
    "Rock"
   ],
@@ -5007,12 +5012,7 @@
    "Surf",
    "Psychedelic Rock"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794767955,
-  "year_src": "discography",
-  "reissue_year": "2006",
-  "year_checked": true,
-  "disco_v": 1
+  "genre_src": "artist"
  },
  {
   "title": "Zvoňte zvonky",
