@@ -2746,16 +2746,14 @@
   "note": "записан в 1967, издан в 1995",
   "post_url": "https://t.me/volodyamusicbox/1161",
   "cover_ext": "webp",
+  "genre_tried": 1797360675,
   "genres": [
    "Rock"
   ],
   "styles": [
-   "Psychedelic Rock",
-   "Experimental",
-   "Avantgarde"
+   "Alternative Rock"
   ],
-  "genre_src": "deezer",
-  "genre_tried": 1794768494
+  "genre_src": "itunes"
  },
  {
   "title": "God Bless the Red Krayola and All Who Sail With It",
@@ -2911,15 +2909,15 @@
   "post_url": "https://t.me/volodyamusicbox/1242",
   "cover_ext": "webp",
   "year_tried": 1797053242,
+  "genre_tried": 1797360675,
+  "disco_v": 3,
   "genres": [
    "Rock"
   ],
+  "genre_src": "artist",
   "styles": [
    "Jazz-Rock"
-  ],
-  "genre_src": "artist",
-  "genre_tried": 1794768494,
-  "disco_v": 3
+  ]
  },
  {
   "title": "Separation Anxieties",
