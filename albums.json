@@ -13490,6 +13490,7 @@
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/2305",
   "year_checked": true,
+  "genre_tried": 1797357974,
   "genres": [
    "Rock"
   ],
@@ -13498,8 +13499,7 @@
    "Group Sounds",
    "Garage Rock"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794765884
+  "genre_src": "artist"
  },
  {
   "title": "Awa Crazy Dance / Japanese Folk Songs in Elec. Guitars» (阿波踊り / エレキギターで民謡を)",
@@ -13665,15 +13665,15 @@
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/1114",
   "year_tried": 1797048553,
+  "genre_tried": 1797357974,
+  "disco_v": 3,
   "genres": [
    "Stage & Screen"
   ],
   "styles": [
    "Soundtrack"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794765884,
-  "disco_v": 3
+  "genre_src": "title"
  },
  {
   "title": "The Elder Scrolls V: Skyrim (Original Game Soundtrack)",
