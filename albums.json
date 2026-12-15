@@ -5937,16 +5937,16 @@
   "added": "2026-04-18T19:39:30",
   "cover_ext": "webp",
   "year_tried": 1797052166,
+  "genre_tried": 1797359776,
+  "disco_v": 3,
+  "year_suspect": "1969",
   "genres": [
    "Rock"
   ],
   "styles": [
    "Vocal"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794767774,
-  "disco_v": 3,
-  "year_suspect": "1969"
+  "genre_src": "deezer"
  },
  {
   "title": "Tamboo!",
@@ -6152,17 +6152,16 @@
   "added": "2026-04-18T19:39:30",
   "cover_ext": "webp",
   "year_tried": 1797051974,
+  "genre_tried": 1797359776,
+  "disco_v": 3,
   "genres": [
    "Pop"
   ],
   "styles": [
    "Vocal",
-   "Schlager",
    "Beat"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794767774,
-  "disco_v": 3
+  "genre_src": "deezer"
  },
  {
   "title": "Begin",
