@@ -4216,16 +4216,18 @@
   "added": "2026-04-18T19:37:41",
   "cover_ext": "webp",
   "year_tried": 1797052873,
+  "genre_tried": 1797360321,
+  "disco_v": 3,
   "genres": [
    "Rock",
    "Blues"
   ],
   "styles": [
-   "Rock & Roll"
+   "Rock & Roll",
+   "Country Rock",
+   "Blues Rock"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794768134,
-  "disco_v": 3
+  "genre_src": "artist"
  },
  {
   "title": "Lord of the Rings",
