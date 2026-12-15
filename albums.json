@@ -3541,19 +3541,20 @@
   "added": "2026-04-18T19:37:17",
   "post_url": "https://t.me/volodyamusicbox/1547",
   "cover_ext": "webp",
+  "genre_tried": 1797360497,
+  "year_src": "discography",
+  "reissue_year": "2021",
+  "year_checked": true,
+  "disco_v": 1,
   "genres": [
+   "Jazz",
    "Electronic"
   ],
   "styles": [
    "Electroacoustic",
    "Health-Fitness"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794768321,
-  "year_src": "discography",
-  "reissue_year": "2021",
-  "year_checked": true,
-  "disco_v": 1
+  "genre_src": "artist"
  },
  {
   "title": "The Garden Of Mirrors",
@@ -3762,16 +3763,15 @@
   "post_url": "https://t.me/volodyamusicbox/1651",
   "cover_ext": "webp",
   "year_tried": 1797053053,
+  "genre_tried": 1797360497,
+  "disco_v": 3,
   "genres": [
    "Jazz"
   ],
   "styles": [
-   "Modern Classical",
-   "Experimental"
+   "Free Jazz"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794768321,
-  "disco_v": 3
+  "genre_src": "itunes"
  },
  {
   "title": "Metal Machine Music",
