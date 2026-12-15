@@ -14195,16 +14195,16 @@
   "id": 690,
   "added": "2026-11-15T09:38:27",
   "cover_ext": "webp",
+  "genre_tried": 1797356721,
+  "disco_v": 3,
+  "year_checked": true,
   "genres": [
    "Rock"
   ],
   "styles": [
    "Prog Rock"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794764621,
-  "disco_v": 3,
-  "year_checked": true
+  "genre_src": "discogs"
  },
  {
   "title": "In The Region Of The Summer Stars",
