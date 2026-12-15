@@ -13836,16 +13836,15 @@
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/929",
   "year_tried": 1797048553,
+  "genre_tried": 1797357630,
+  "disco_v": 3,
   "genres": [
    "Rock"
   ],
   "styles": [
-   "Pop Rock",
-   "Russian Pop"
+   "Rock & Roll"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794765436,
-  "disco_v": 3
+  "genre_src": "itunes"
  },
  {
   "title": "The Story of Moondog",
