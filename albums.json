@@ -4891,17 +4891,18 @@
   "post_url": "https://t.me/volodyamusicbox/3742",
   "cover_ext": "webp",
   "year_tried": 1797052694,
+  "genre_tried": 1797360133,
+  "disco_v": 3,
+  "year_suspect": "1972",
   "genres": [
+   "Jazz",
    "Rock"
   ],
   "styles": [
    "Fusion",
    "Psychedelic Rock"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794768003,
-  "disco_v": 3,
-  "year_suspect": "1972"
+  "genre_src": "artist"
  },
  {
   "title": "The Shadows",
@@ -4954,6 +4955,11 @@
   "added": "2026-04-18T19:37:41",
   "post_url": "https://t.me/volodyamusicbox/2319",
   "cover_ext": "webp",
+  "genre_tried": 1797360133,
+  "year_src": "discography",
+  "reissue_year": "1964",
+  "year_checked": true,
+  "disco_v": 1,
   "genres": [
    "Rock"
   ],
@@ -4961,12 +4967,7 @@
    "Surf",
    "Psychedelic Rock"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794768003,
-  "year_src": "discography",
-  "reissue_year": "1964",
-  "year_checked": true,
-  "disco_v": 1
+  "genre_src": "artist"
  },
  {
   "title": "Лабиринт. Джазовые композиции",
