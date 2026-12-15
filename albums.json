@@ -307,6 +307,10 @@
   "id": 15,
   "added": "2026-04-18T19:37:09",
   "cover_ext": "webp",
+  "genre_tried": 1797360855,
+  "year_src": "discography",
+  "year_checked": true,
+  "disco_v": 1,
   "genres": [
    "Electronic"
   ],
@@ -314,11 +318,7 @@
    "Jungle",
    "Drum n Bass"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794768543,
-  "year_src": "discography",
-  "year_checked": true,
-  "disco_v": 1
+  "genre_src": "artist"
  },
  {
   "title": "The Money Store",
@@ -1936,15 +1936,14 @@
   "year_checked": true,
   "post_url": "https://t.me/volodyamusicbox/788",
   "cover_ext": "webp",
+  "genre_tried": 1797360855,
   "genres": [
-   "Pop",
    "Rock"
   ],
   "styles": [
    "Pop Rock"
   ],
-  "genre_src": "deezer",
-  "genre_tried": 1794768543
+  "genre_src": "artist"
  },
  {
   "title": "KID A MNESIA",
