@@ -12097,18 +12097,18 @@
   "added": "2026-10-10T20:28:26",
   "cover_ext": "webp",
   "year_tried": 1797049824,
+  "genre_tried": 1797358346,
+  "disco_v": 3,
+  "year_suspect": "1993",
   "genres": [
    "Electronic"
   ],
   "styles": [
    "Acid",
-   "Downtempo",
-   "Breakbeat"
+   "Breaks",
+   "Downtempo"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794766333,
-  "disco_v": 3,
-  "year_suspect": "1993"
+  "genre_src": "artist"
  },
  {
   "title": "Move Ever Onward",
@@ -12227,18 +12227,15 @@
   "post_url": "https://t.me/volodyamusicbox/5925",
   "cover_ext": "webp",
   "year_tried": 1797049633,
+  "genre_tried": 1797358346,
+  "disco_v": 3,
   "genres": [
-   "Rock",
-   "Pop"
+   "Rock"
   ],
   "styles": [
-   "Alternative Rock",
-   "Indie Pop",
    "Indie Rock"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794766154,
-  "disco_v": 3
+  "genre_src": "itunes"
  },
  {
   "title": "Illinois",
