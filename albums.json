@@ -11972,6 +11972,8 @@
   "post_url": "https://t.me/volodyamusicbox/5828",
   "cover_ext": "webp",
   "year_tried": 1797049824,
+  "genre_tried": 1797358532,
+  "disco_v": 3,
   "genres": [
    "Stage & Screen"
   ],
@@ -11979,9 +11981,7 @@
    "Soundtrack",
    "Video Game Music"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794766501,
-  "disco_v": 3
+  "genre_src": "mb"
  },
  {
   "title": "Angry Birds Space (Original Game Soundtrack), Pt. 2",
@@ -11993,16 +11993,14 @@
   "added": "2026-10-09T10:01:20",
   "year_checked": true,
   "cover_ext": "webp",
+  "genre_tried": 1797358532,
   "genres": [
    "Stage & Screen"
   ],
   "styles": [
-   "Soundtrack",
-   "Score",
    "Video Game Music"
   ],
-  "genre_src": "deezer",
-  "genre_tried": 1794766333
+  "genre_src": "itunes"
  },
  {
   "title": "HEAT SCALE",
