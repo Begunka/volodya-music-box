@@ -8107,16 +8107,16 @@
   "added": "2026-06-07T02:45:40",
   "cover_ext": "webp",
   "year_tried": 1797051253,
+  "genre_tried": 1797359065,
+  "disco_v": 3,
+  "year_suspect": "1978",
   "genres": [
    "Stage & Screen"
   ],
   "styles": [
    "Soundtrack"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794767055,
-  "disco_v": 3,
-  "year_suspect": "1978"
+  "genre_src": "title"
  },
  {
   "title": "Camoufleur",
@@ -9459,15 +9459,16 @@
   "year_checked": true,
   "post_url": "https://t.me/volodyamusicbox/4655",
   "cover_ext": "webp",
+  "genre_tried": 1797359065,
   "genres": [
-   "Electronic"
+   "Electronic",
+   "Jazz"
   ],
   "styles": [
    "Bossa Nova",
    "Nu-Disco"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794766872
+  "genre_src": "artist"
  },
  {
   "title": "The Lemon of Pink",
