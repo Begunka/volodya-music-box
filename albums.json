@@ -16245,5 +16245,25 @@
   "year_src": "discography",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "Azure",
+  "artist": "Louis Philippe",
+  "date": "1998",
+  "tracks": 11,
+  "year": "1998",
+  "id": 784,
+  "added": "2026-12-15T08:20:13",
+  "genres": [
+   "Pop"
+  ],
+  "styles": [
+   "Vocal",
+   "Chanson",
+   "Baroque Pop"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
