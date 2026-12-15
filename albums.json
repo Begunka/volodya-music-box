@@ -7048,18 +7048,18 @@
   "reissue_year": "1984",
   "year_checked": true,
   "cover_ext": "webp",
+  "genre_tried": 1797359606,
   "genres": [
    "Hip Hop",
    "Jazz",
    "Pop"
   ],
   "styles": [
-   "Poetry",
    "Conscious",
+   "Poetry",
    "Spoken Word"
   ],
-  "genre_src": "deezer",
-  "genre_tried": 1794767426
+  "genre_src": "deezer"
  },
  {
   "title": "April is the cruellest month",
