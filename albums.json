@@ -9743,16 +9743,18 @@
   "added": "2026-07-15T23:36:19",
   "cover_ext": "webp",
   "year_tried": 1797050726,
+  "genre_tried": 1797358874,
+  "disco_v": 3,
   "genres": [
-   "Rock"
+   "Rock",
+   "Pop"
   ],
   "styles": [
+   "J-pop",
    "Alternative Rock",
-   "J Rock"
+   "Experimental"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794766695,
-  "disco_v": 3
+  "genre_src": "artist"
  },
  {
   "title": "The Wild Man",
@@ -9864,15 +9866,15 @@
   "post_url": "https://t.me/volodyamusicbox/4846",
   "cover_ext": "webp",
   "year_tried": 1797050726,
+  "genre_tried": 1797358874,
+  "disco_v": 3,
   "genres": [
    "Rock"
   ],
   "styles": [
    "Alternative Rock"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794766695,
-  "disco_v": 3
+  "genre_src": "itunes"
  },
  {
   "title": "Evensong",
