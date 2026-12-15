@@ -191,18 +191,19 @@
   "added": "2026-04-18T19:37:09",
   "title_full": "Sonic Mania Original Sound Track(Selected Edition)",
   "cover_ext": "webp",
+  "genre_tried": 1797361034,
+  "year_src": "discography",
+  "reissue_year": "2018",
+  "year_checked": true,
+  "disco_v": 1,
   "genres": [
    "Stage & Screen"
   ],
   "styles": [
-   "Soundtrack"
+   "Soundtrack",
+   "Score"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794768680,
-  "year_src": "discography",
-  "reissue_year": "2018",
-  "year_checked": true,
-  "disco_v": 1
+  "genre_src": "deezer"
  },
  {
   "title": "THRAK",
@@ -269,15 +270,15 @@
   "added": "2026-04-18T19:37:09",
   "cover_ext": "webp",
   "year_tried": 1797053436,
+  "genre_tried": 1797361034,
+  "disco_v": 3,
   "genres": [
    "Electronic"
   ],
   "styles": [
    "Techno"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794768680,
-  "disco_v": 3
+  "genre_src": "artist"
  },
  {
   "title": "The Dark Side of the Moon",
