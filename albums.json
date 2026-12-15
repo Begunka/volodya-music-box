@@ -12523,6 +12523,8 @@
   "post_url": "https://t.me/volodyamusicbox/6067",
   "cover_ext": "webp",
   "year_tried": 1797049454,
+  "genre_tried": 1797358157,
+  "disco_v": 3,
   "genres": [
    "Rock",
    "Pop"
@@ -12530,9 +12532,7 @@
   "styles": [
    "Pop Rock"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794766154,
-  "disco_v": 3
+  "genre_src": "artist"
  },
  {
   "title": "The Cocaine Sessions",
@@ -12544,20 +12544,19 @@
   "added": "2026-10-27T18:03:53",
   "post_url": "https://t.me/volodyamusicbox/6083",
   "cover_ext": "webp",
+  "genre_tried": 1797358157,
+  "year_src": "discography",
+  "year_checked": true,
+  "disco_v": 1,
   "genres": [
    "Rock",
    "Pop"
   ],
   "styles": [
-   "Pop Rock",
-   "Art Rock",
-   "Psychedelic Rock"
+   "Soul",
+   "Piano Blues"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794765975,
-  "year_src": "discography",
-  "year_checked": true,
-  "disco_v": 1
+  "genre_src": "discogs"
  },
  {
   "title": "Бременские музыканты",
