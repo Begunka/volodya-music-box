@@ -7561,6 +7561,8 @@
   "post_url": "https://t.me/volodyamusicbox/3661",
   "cover_ext": "webp",
   "year_tried": 1797051433,
+  "genre_tried": 1797359424,
+  "disco_v": 3,
   "genres": [
    "Pop"
   ],
@@ -7569,9 +7571,7 @@
    "Art Rock",
    "Acoustic"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794767234,
-  "disco_v": 3
+  "genre_src": "itunes"
  },
  {
   "title": "Cryptic Crunch",
