@@ -11822,16 +11822,17 @@
   "added": "2026-10-04T17:15:00",
   "cover_ext": "webp",
   "year_tried": 1797050175,
+  "genre_tried": 1797358695,
+  "disco_v": 3,
+  "year_suspect": "1995",
   "genres": [
    "Electronic"
   ],
   "styles": [
-   "Techno"
+   "Techno",
+   "Acid"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794766580,
-  "disco_v": 3,
-  "year_suspect": "1995"
+  "genre_src": "itunes"
  },
  {
   "title": "Wagner: Overtures and Preludes from the Operas",
@@ -11926,18 +11927,16 @@
   "post_url": "https://t.me/volodyamusicbox/5795",
   "cover_ext": "webp",
   "year_tried": 1797049992,
+  "genre_tried": 1797358695,
+  "disco_v": 3,
+  "year_suspect": "2005",
   "genres": [
    "Stage & Screen"
   ],
   "styles": [
-   "Soundtrack",
-   "Score",
-   "Video Game Music"
+   "Soundtrack"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794766501,
-  "disco_v": 3,
-  "year_suspect": "2005"
+  "genre_src": "itunes"
  },
  {
   "title": "Angry Birds Seasons (Original Game Soundtrack)",
