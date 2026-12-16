@@ -8912,6 +8912,7 @@
   "cover_ext": "webp",
   "year_tried": 1797051073,
   "disco_v": 3,
+  "genre_tried": 1797419004,
   "genres": [
    "Electronic"
   ],
@@ -8920,8 +8921,7 @@
    "Experimental",
    "Musique Concrète"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794826996
+  "genre_src": "discogs"
  },
  {
   "title": "Secrets Of The Beehive",
