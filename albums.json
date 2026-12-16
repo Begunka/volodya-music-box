@@ -6945,6 +6945,8 @@
   "cover_ext": "webp",
   "year_tried": 1797051433,
   "disco_v": 3,
+  "genre_tried": 1797419353,
+  "year_suspect": "1981",
   "genres": [
    "Electronic"
   ],
@@ -6952,9 +6954,7 @@
    "Modern Classical",
    "Experimental"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794827248,
-  "year_suspect": "1981"
+  "genre_src": "discogs"
  },
  {
   "title": "Old Boot Wine",
@@ -8235,6 +8235,7 @@
   "cover_ext": "webp",
   "year_tried": 1797051073,
   "disco_v": 3,
+  "genre_tried": 1797419353,
   "genres": [
    "Electronic",
    "Rock",
@@ -8246,8 +8247,7 @@
    "New Age",
    "Modern Classical"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794827190
+  "genre_src": "discogs"
  },
  {
   "title": "ADUNA",
