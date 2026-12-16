@@ -16262,5 +16262,29 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/7049"
+ },
+ {
+  "title": "Gothic (Original Soundtrack)",
+  "artist": "Kai Rosenkranz",
+  "date": "2001",
+  "tracks": 12,
+  "year": "2001",
+  "id": 785,
+  "added": "2026-12-16T06:15:35",
+  "genres": [
+   "Electronic",
+   "Classical",
+   "Folk, World, & Country",
+   "Stage & Screen"
+  ],
+  "styles": [
+   "Soundtrack",
+   "Modern Classical",
+   "Score",
+   "Video Game Music"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
