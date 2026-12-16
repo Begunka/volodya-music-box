@@ -10221,6 +10221,7 @@
   "cover_ext": "webp",
   "year_tried": 1797050534,
   "disco_v": 3,
+  "genre_tried": 1797418832,
   "genres": [
    "Rock"
   ],
@@ -10228,8 +10229,7 @@
    "Art Rock",
    "Prog Rock"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794826831
+  "genre_src": "discogs"
  },
  {
   "title": "The Stars Are So Big The Earth Is So Small... Stay As You Are",
@@ -10959,6 +10959,8 @@
   "cover_ext": "webp",
   "year_tried": 1797050534,
   "disco_v": 3,
+  "genre_tried": 1797418832,
+  "year_suspect": "1956",
   "genres": [
    "Electronic"
   ],
@@ -10966,9 +10968,7 @@
    "Experimental",
    "Electroacoustic"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794826831,
-  "year_suspect": "1956"
+  "genre_src": "discogs"
  },
  {
   "title": "God Save the Clientele",
