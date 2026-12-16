@@ -2888,6 +2888,7 @@
   "cover_ext": "webp",
   "year_tried": 1797053242,
   "disco_v": 3,
+  "genre_tried": 1797420446,
   "genres": [
    "Jazz",
    "Rock"
@@ -2895,8 +2896,7 @@
   "styles": [
    "Jazz-Rock"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794828255
+  "genre_src": "discogs"
  },
  {
   "title": "Ethnic Experiences",
