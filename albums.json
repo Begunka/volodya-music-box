@@ -4110,14 +4110,14 @@
   "cover_ext": "webp",
   "year_tried": 1797052873,
   "disco_v": 3,
+  "genre_tried": 1797420083,
   "genres": [
    "Rock"
   ],
   "styles": [
    "Psychedelic Rock"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794828076
+  "genre_src": "discogs"
  },
  {
   "title": "Pieces of a Man",
@@ -5027,6 +5027,8 @@
   "cover_ext": "webp",
   "year_tried": 1797052694,
   "disco_v": 3,
+  "genre_tried": 1797420083,
+  "year_suspect": "1970",
   "genres": [
    "Rock"
   ],
@@ -5034,9 +5036,7 @@
    "Beat",
    "Prog Rock"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794827908,
-  "year_suspect": "1970"
+  "genre_src": "discogs"
  },
  {
   "title": "Silversand",
