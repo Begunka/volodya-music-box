@@ -11217,6 +11217,7 @@
   "cover_ext": "webp",
   "year_tried": 1797050354,
   "disco_v": 3,
+  "genre_tried": 1797418639,
   "genres": [
    "Electronic",
    "Jazz"
@@ -11226,8 +11227,7 @@
    "Avantgarde",
    "Free Improvisation"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794826633
+  "genre_src": "discogs"
  },
  {
   "title": "Health",
@@ -12992,6 +12992,7 @@
   "post_url": "https://t.me/volodyamusicbox/5541",
   "year_tried": 1797049273,
   "disco_v": 3,
+  "genre_tried": 1797418639,
   "genres": [
    "Jazz",
    "Non-Music"
@@ -13000,8 +13001,7 @@
    "Easy Listening",
    "Spoken Word"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794826633
+  "genre_src": "discogs"
  },
  {
   "title": "Sallies Fforth",
