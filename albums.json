@@ -6773,15 +6773,15 @@
   "cover_ext": "webp",
   "year_tried": 1797051628,
   "disco_v": 3,
+  "genre_tried": 1797419536,
+  "year_suspect": "1996",
   "genres": [
    "Classical"
   ],
   "styles": [
    "Renaissance"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794827353,
-  "year_suspect": "1996"
+  "genre_src": "discogs"
  },
  {
   "title": "6 6 6",
@@ -6860,6 +6860,7 @@
   "cover_ext": "webp",
   "year_tried": 1797051628,
   "disco_v": 3,
+  "genre_tried": 1797419536,
   "genres": [
    "Rock"
   ],
@@ -6868,8 +6869,7 @@
    "Psychedelic Rock",
    "Experimental"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794827248
+  "genre_src": "discogs"
  },
  {
   "title": "Saravah!",
