@@ -394,14 +394,14 @@
   "cover_ext": "webp",
   "year_tried": 1797053436,
   "disco_v": 3,
+  "genre_tried": 1797420794,
   "genres": [
    "Rock"
   ],
   "styles": [
    "Psychedelic Rock"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794828625
+  "genre_src": "discogs"
  },
  {
   "title": "Wish You Were Here",
