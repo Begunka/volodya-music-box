@@ -14229,19 +14229,20 @@
   "id": 692,
   "added": "2026-11-16T04:26:43",
   "cover_ext": "webp",
-  "genres": [
-   "Folk, World, & Country"
-  ],
-  "styles": [
-   "Phleng Phuea Chiwit",
-   "Folk"
-  ],
-  "genre_src": "artist",
-  "genre_tried": 1794803309,
+  "genre_tried": 1797395426,
   "year_src": "discography",
   "reissue_year": "2022",
   "year_checked": true,
-  "disco_v": 1
+  "disco_v": 1,
+  "genres": [
+   "Electronic",
+   "Pop"
+  ],
+  "styles": [
+   "Synth-pop",
+   "New Wave"
+  ],
+  "genre_src": "artist"
  },
  {
   "title": "Surfin' USA",
