@@ -16285,5 +16285,24 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/7062"
+ },
+ {
+  "title": "Slender Sherbet: Classic Songs Revisited",
+  "artist": "Momus",
+  "date": "1995-01-01",
+  "tracks": 17,
+  "year": "1995",
+  "id": 786,
+  "added": "2026-12-16T12:06:47",
+  "genres": [
+   "Electronic"
+  ],
+  "styles": [
+   "Synth-pop",
+   "Experimental"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
