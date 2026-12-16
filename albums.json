@@ -6406,6 +6406,7 @@
   "cover_ext": "webp",
   "year_tried": 1797051796,
   "disco_v": 3,
+  "genre_tried": 1797419729,
   "genres": [
    "Rock",
    "Folk, World, & Country"
@@ -6413,8 +6414,7 @@
   "styles": [
    "Folk"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794827534
+  "genre_src": "discogs"
  },
  {
   "title": "Лирика",
@@ -6488,14 +6488,14 @@
   "cover_ext": "webp",
   "year_tried": 1797051796,
   "disco_v": 3,
+  "genre_tried": 1797419729,
   "genres": [
    "Classical"
   ],
   "styles": [
    "Contemporary"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794827353
+  "genre_src": "discogs"
  },
  {
   "title": "For How Much Longer Do We Tolerate Mass Murder?",
