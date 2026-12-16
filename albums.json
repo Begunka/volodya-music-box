@@ -5235,14 +5235,14 @@
   "cover_ext": "webp",
   "year_tried": 1797052519,
   "disco_v": 3,
+  "genre_tried": 1797419895,
   "genres": [
    "Classical"
   ],
   "styles": [
    "Medieval"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794827728
+  "genre_src": "discogs"
  },
  {
   "title": "Spinoza",
@@ -5965,17 +5965,15 @@
   "cover_ext": "webp",
   "year_tried": 1797052166,
   "disco_v": 3,
+  "genre_tried": 1797419895,
   "genres": [
-   "Pop",
-   "Folk, World, & Country"
+   "Pop"
   ],
   "styles": [
    "Easy Listening",
-   "Lounge",
-   "Exotica"
+   "Lounge"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1794827534
+  "genre_src": "discogs"
  },
  {
   "title": "The In Sound From Way Out",
