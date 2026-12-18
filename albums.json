@@ -16345,5 +16345,44 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/7118"
+ },
+ {
+  "title": "Orange Crate Art",
+  "artist": "Brian Wilson",
+  "date": "2004-10-15",
+  "tracks": 12,
+  "year": "1995",
+  "id": 789,
+  "added": "2026-12-18T10:22:09",
+  "genres": [
+   "Rock",
+   "Pop"
+  ],
+  "styles": [
+   "Pop Rock",
+   "Art Rock"
+  ],
+  "genre_src": "discogs",
+  "reissue_year": "2004",
+  "year_checked": true,
+  "cover_ext": "webp"
+ },
+ {
+  "title": "Jackie Girl",
+  "artist": "Louis Philippe",
+  "date": "1997-01-01",
+  "tracks": 14,
+  "year": "1997",
+  "id": 790,
+  "added": "2026-12-18T10:22:22",
+  "genres": [
+   "Pop"
+  ],
+  "styles": [
+   "Baroque Pop"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
