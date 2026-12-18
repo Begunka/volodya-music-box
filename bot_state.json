@@ -725,8 +725,8 @@
   }
  },
  "fast_job_id": 8850719,
- "mode": "polling",
- "fast_off_at": 1797633380,
+ "mode": "worker",
+ "fast_off_at": 1797634995,
  "commands_v": 2,
  "dates_sig": "008dc6331d0b381427ed3438cc5c4747"
 }
