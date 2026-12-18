@@ -16326,5 +16326,24 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/7101"
+ },
+ {
+  "title": "Sunshine",
+  "artist": "Louis Philippe",
+  "date": "1994-09-01",
+  "tracks": 17,
+  "year": "1994",
+  "id": 788,
+  "added": "2026-12-18T09:43:01",
+  "genres": [
+   "Pop"
+  ],
+  "styles": [
+   "Vocal"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7118"
  }
 ]
