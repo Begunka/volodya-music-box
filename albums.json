@@ -16385,5 +16385,25 @@
   "genre_src": "discogs",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "The Sssound of Mmmusic",
+  "artist": "Bertrand Burgalat",
+  "date": "2000-10-01",
+  "tracks": 15,
+  "year": "2000",
+  "id": 791,
+  "added": "2026-12-18T16:40:04",
+  "genres": [
+   "Electronic",
+   "Pop"
+  ],
+  "styles": [
+   "Leftfield",
+   "Experimental"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
