@@ -16432,5 +16432,25 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/7164"
+ },
+ {
+  "title": "Some Dusty",
+  "artist": "Birdie",
+  "date": "1999-01-01",
+  "tracks": 11,
+  "year": "1999",
+  "id": 793,
+  "added": "2026-12-19T09:26:44",
+  "genres": [
+   "Rock",
+   "Pop"
+  ],
+  "styles": [
+   "Indie Rock",
+   "Indie Pop"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
