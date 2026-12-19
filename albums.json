@@ -16406,5 +16406,30 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/7141"
+ },
+ {
+  "title": "Vive La Differénce!",
+  "artist": "Eggstone",
+  "date": "18-11-2011",
+  "tracks": 10,
+  "duration": "42min",
+  "genre": "Pop",
+  "label": "MNW Music AB",
+  "year": "1997",
+  "listen_url": "https://www.deezer.com/album/1382572",
+  "id": 792,
+  "added": "2026-12-19T08:58:51",
+  "genres": [
+   "Rock",
+   "Pop"
+  ],
+  "styles": [
+   "Pop Rock",
+   "Indie Rock"
+  ],
+  "genre_src": "discogs",
+  "reissue_year": "2011",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
