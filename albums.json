@@ -16452,5 +16452,28 @@
   "genre_src": "discogs",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "Треугольник",
+  "artist": "Aquarium",
+  "date": "2025-02-26",
+  "tracks": 16,
+  "year": "2025",
+  "id": 794,
+  "added": "2026-12-19T11:08:20",
+  "genres": [
+   "Rock"
+  ],
+  "styles": [
+   "Folk Rock",
+   "Acoustic",
+   "Psychedelic Rock"
+  ],
+  "genre_src": "artist",
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7176",
+  "year_suspect": "1994",
+  "year_tried": 1797678568,
+  "disco_v": 3
  }
 ]
