@@ -16495,5 +16495,27 @@
   "genre_src": "discogs",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "Camino Del Sol",
+  "artist": "Antena",
+  "date": "2006-10-06",
+  "tracks": 16,
+  "year": "1982",
+  "id": 796,
+  "added": "2026-12-20T09:35:27",
+  "genres": [
+   "Electronic"
+  ],
+  "styles": [
+   "Electro",
+   "Latin",
+   "Synth-pop",
+   "Bossa Nova"
+  ],
+  "genre_src": "discogs",
+  "reissue_year": "2006",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
