@@ -16572,5 +16572,25 @@
   "genre_src": "discogs",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "Echoes",
+  "artist": "Jenn Grant",
+  "date": "2009-02-03",
+  "tracks": 13,
+  "year": "2009",
+  "id": 800,
+  "added": "2026-12-20T22:08:27",
+  "genres": [
+   "Pop",
+   "Folk, World, & Country"
+  ],
+  "styles": [
+   "Ballad",
+   "Folk"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
