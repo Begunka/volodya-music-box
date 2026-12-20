@@ -16532,5 +16532,26 @@
   "year_tried": 1797762644,
   "disco_v": 3,
   "genre_tried": 1797762732
+ },
+ {
+  "title": "Milano: Nobukazu Takemura for Issay Miyake Men by Naoki Takizawa",
+  "artist": "Nobukazu Takemura",
+  "date": "1999-05-26",
+  "tracks": 6,
+  "year": "1999",
+  "id": 798,
+  "added": "2026-12-20T16:15:16",
+  "genres": [
+   "Electronic"
+  ],
+  "styles": [
+   "Experimental",
+   "Downtempo"
+  ],
+  "genre_src": "artist",
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7206",
+  "year_tried": 1797783504,
+  "disco_v": 3
  }
 ]
