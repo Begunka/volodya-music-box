@@ -16554,5 +16554,23 @@
   ],
   "genre_src": "artist",
   "genre_tried": 1797783642
+ },
+ {
+  "title": "Faces Down",
+  "artist": "Sondre Lerche",
+  "date": "2001-09-03",
+  "tracks": 19,
+  "year": "2001",
+  "id": 799,
+  "added": "2026-12-20T22:03:34",
+  "genres": [
+   "Rock"
+  ],
+  "styles": [
+   "Pop Rock"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
