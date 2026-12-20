@@ -16541,6 +16541,10 @@
   "year": "1999",
   "id": 798,
   "added": "2026-12-20T16:15:16",
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7206",
+  "year_tried": 1797783504,
+  "disco_v": 3,
   "genres": [
    "Electronic"
   ],
@@ -16549,9 +16553,6 @@
    "Downtempo"
   ],
   "genre_src": "artist",
-  "cover_ext": "webp",
-  "post_url": "https://t.me/volodyamusicbox/7206",
-  "year_tried": 1797783504,
-  "disco_v": 3
+  "genre_tried": 1797783642
  }
 ]
