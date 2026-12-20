@@ -16518,5 +16518,18 @@
   "reissue_year": "2006",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "Zelenka: Trio Sonatas 1, 4 & 6",
+  "artist": "Stefan Schilli",
+  "date": "2016-06-10",
+  "tracks": 12,
+  "year": "2016",
+  "id": 797,
+  "added": "2026-12-20T10:29:18",
+  "cover_ext": "webp",
+  "year_suspect": "1992",
+  "year_tried": 1797762644,
+  "disco_v": 3
  }
 ]
