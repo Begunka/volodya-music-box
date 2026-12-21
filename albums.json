@@ -8295,7 +8295,7 @@
   "artist": "White Noise",
   "date": "2007-01-01",
   "tracks": 7,
-  "year": "1968",
+  "year": "1969",
   "id": 400,
   "added": "2026-06-10T23:25:20",
   "genres": [
@@ -8311,7 +8311,8 @@
   "reissue_year": "2007",
   "year_checked": true,
   "post_url": "https://t.me/volodyamusicbox/3993",
-  "cover_ext": "webp"
+  "cover_ext": "webp",
+  "year_src": "vote"
  },
  {
   "title": "On The Move",
