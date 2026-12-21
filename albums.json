@@ -16661,5 +16661,24 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/7252"
+ },
+ {
+  "title": "Guerrilla",
+  "artist": "Super Furry Animals",
+  "date": "2026-01-28",
+  "tracks": 14,
+  "year": "1999",
+  "id": 804,
+  "added": "2026-12-21T20:16:10",
+  "genres": [
+   "Rock"
+  ],
+  "styles": [
+   "Indie Rock"
+  ],
+  "genre_src": "discogs",
+  "reissue_year": "2026",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
