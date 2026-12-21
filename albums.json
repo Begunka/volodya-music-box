@@ -16593,5 +16593,27 @@
   "genre_src": "discogs",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "McCartney",
+  "artist": "Paul McCartney",
+  "date": "2011-06-13",
+  "tracks": 13,
+  "year": "1970",
+  "id": 801,
+  "added": "2026-12-21T09:00:50",
+  "genres": [
+   "Rock",
+   "Pop"
+  ],
+  "styles": [
+   "Pop Rock",
+   "Experimental"
+  ],
+  "genre_src": "discogs",
+  "reissue_year": "2011",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7227"
  }
 ]
