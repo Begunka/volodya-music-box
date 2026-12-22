@@ -14940,6 +14940,7 @@
   "cover_ext": "webp",
   "year_tried": 1797048200,
   "disco_v": 3,
+  "genre_tried": 1797937037,
   "genres": [
    "Pop",
    "Stage & Screen"
@@ -14948,8 +14949,7 @@
    "Soundtrack",
    "Bollywood"
   ],
-  "genre_src": "artist",
-  "genre_tried": 1795345034
+  "genre_src": "discogs"
  },
  {
   "artist": "Tadeo",
