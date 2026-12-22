@@ -16725,5 +16725,27 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/7267"
+ },
+ {
+  "title": "Talahomi Way",
+  "artist": "The High Llamas",
+  "date": "2011-04-19",
+  "tracks": 12,
+  "year": "2011",
+  "id": 807,
+  "added": "2026-12-22T18:22:48",
+  "genres": [
+   "Rock",
+   "Pop"
+  ],
+  "styles": [
+   "Pop Rock",
+   "Indie Rock",
+   "Symphonic Rock"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7297"
  }
 ]
