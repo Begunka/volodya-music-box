@@ -11418,7 +11418,7 @@
   "artist": "Jeremy Soule, The Elder Scrolls",
   "date": "2002-05-01",
   "tracks": 20,
-  "year": "2002",
+  "year": "2011",
   "id": 553,
   "added": "2026-09-21T21:18:32",
   "genres": [
@@ -11435,7 +11435,8 @@
   ],
   "year_checked": true,
   "post_url": "https://t.me/volodyamusicbox/5491",
-  "cover_ext": "webp"
+  "cover_ext": "webp",
+  "year_src": "vote"
  },
  {
   "title": "Les Creatures",
