@@ -16681,5 +16681,23 @@
   "reissue_year": "2026",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "Les Lendemains de la Veille",
+  "artist": "Orient Express Moving Shnorers",
+  "date": "1996-01-01",
+  "tracks": 24,
+  "year": "1996",
+  "id": 805,
+  "added": "2026-12-22T13:44:13",
+  "genres": [
+   "Folk, World, & Country"
+  ],
+  "styles": [
+   "Klezmer"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
