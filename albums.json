@@ -16768,5 +16768,27 @@
   "genre_src": "discogs",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "Display Model",
+  "artist": "Harsh Symmetry",
+  "date": "2022-08-10",
+  "tracks": 8,
+  "year": "2022",
+  "id": 809,
+  "added": "2026-12-23T14:13:03",
+  "genres": [
+   "Electronic",
+   "Rock"
+  ],
+  "styles": [
+   "Post-Punk",
+   "New Wave",
+   "Synth-pop",
+   "Darkwave"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
