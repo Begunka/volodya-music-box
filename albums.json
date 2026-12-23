@@ -16748,5 +16748,25 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/7297"
+ },
+ {
+  "title": "Below the House",
+  "artist": "Planning for Burial",
+  "date": "2017-03-10",
+  "tracks": 9,
+  "year": "2017",
+  "id": 808,
+  "added": "2026-12-23T04:32:50",
+  "genres": [
+   "Rock"
+  ],
+  "styles": [
+   "Sludge Metal",
+   "Shoegaze",
+   "Experimental"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
