@@ -16830,5 +16830,27 @@
   "reissue_year": "2006",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "The Beach Boys' Christmas Album",
+  "artist": "The Beach Boys",
+  "date": "2021-03-26",
+  "tracks": 24,
+  "year": "1964",
+  "title_full": "The Beach Boys' Christmas Album (Mono & Stereo)",
+  "id": 812,
+  "added": "2026-12-23T19:36:31",
+  "genres": [
+   "Pop"
+  ],
+  "styles": [
+   "Ballad",
+   "Vocal",
+   "Holiday"
+  ],
+  "genre_src": "discogs",
+  "reissue_year": "2021",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
