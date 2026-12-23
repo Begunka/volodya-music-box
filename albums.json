@@ -16790,5 +16790,26 @@
   "genre_src": "discogs",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "On-Screen Death",
+  "artist": "Harsh Symmetry",
+  "date": "2025-01-03",
+  "tracks": 6,
+  "year": "2025",
+  "id": 810,
+  "added": "2026-12-23T16:27:37",
+  "genres": [
+   "Electronic",
+   "Rock"
+  ],
+  "styles": [
+   "New Wave",
+   "Post-Punk",
+   "Synth-pop"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
