@@ -16811,5 +16811,24 @@
   "genre_src": "discogs",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "The Many Moods Of Cinnamon",
+  "artist": "Cinnamon",
+  "date": "2006-01-01",
+  "tracks": 7,
+  "year": "1999",
+  "id": 811,
+  "added": "2026-12-23T18:03:52",
+  "genres": [
+   "Rock"
+  ],
+  "styles": [
+   "Indie Rock"
+  ],
+  "genre_src": "discogs",
+  "reissue_year": "2006",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
