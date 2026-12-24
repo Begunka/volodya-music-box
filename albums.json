@@ -15126,6 +15126,7 @@
   "year_src": "discography",
   "year_checked": true,
   "cover_ext": "webp",
+  "genre_tried": 1798110561,
   "genres": [
    "Rock",
    "Pop"
@@ -15134,8 +15135,7 @@
    "Alternative Rock",
    "Indie Pop"
   ],
-  "genre_src": "deezer",
-  "genre_tried": 1795518549
+  "genre_src": "deezer"
  },
  {
   "title": "The Jewel In The Lotus",
