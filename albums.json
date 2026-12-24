@@ -16881,16 +16881,17 @@
   "year": "2026",
   "id": 814,
   "added": "2026-12-24T09:43:14",
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7366",
+  "year_tried": 1798105476,
+  "disco_v": 3,
   "genres": [
    "Electronic"
   ],
   "styles": [
    "Leftfield"
   ],
-  "genre_src": "artist",
-  "cover_ext": "webp",
-  "post_url": "https://t.me/volodyamusicbox/7366",
-  "year_tried": 1798105476,
-  "disco_v": 3
+  "genre_src": "itunes",
+  "genre_tried": 1798105603
  }
 ]
