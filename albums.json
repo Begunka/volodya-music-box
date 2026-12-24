@@ -16872,5 +16872,25 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/7352"
+ },
+ {
+  "title": "Senioro Album",
+  "artist": "The Begunka",
+  "date": "2026-12-24",
+  "tracks": 9,
+  "year": "2026",
+  "id": 814,
+  "added": "2026-12-24T09:43:14",
+  "genres": [
+   "Electronic"
+  ],
+  "styles": [
+   "Leftfield"
+  ],
+  "genre_src": "artist",
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7366",
+  "year_tried": 1798105476,
+  "disco_v": 3
  }
 ]
