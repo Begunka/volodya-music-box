@@ -1,5 +1,5 @@
 {
- "offset": 857458252,
+ "offset": 857458263,
  "pending_comments": {
   "6476": 709
  },
@@ -46,7 +46,13 @@
  },
  "scan_pos": 6571,
  "diary_chat_id": -1004301042892,
- "orphans": {},
+ "orphans": {
+  "seanohaganbertrandburgalat|yellow": {
+   "post_id": 7423,
+   "chat_id": -1003224722462,
+   "comment_id": 28353
+  }
+ },
  "group_copies": {
   "6282": {
    "chat": {
