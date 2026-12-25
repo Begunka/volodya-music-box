@@ -16928,5 +16928,27 @@
   "year_tried": 1798209115,
   "disco_v": 3,
   "genre_tried": 1798209157
+ },
+ {
+  "title": "Lovekraft",
+  "artist": "Super Furry Animals",
+  "date": "13-09-2005",
+  "tracks": 12,
+  "year": "2005",
+  "listen_url": "https://www.deezer.com/album/888991542",
+  "id": 817,
+  "added": "2026-12-25T15:59:37",
+  "year_src": "discography",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7408",
+  "genres": [
+   "Pop"
+  ],
+  "styles": [
+   "Indie Rock"
+  ],
+  "genre_src": "deezer",
+  "genre_tried": 1798214508
  }
 ]
