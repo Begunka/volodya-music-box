@@ -16950,5 +16950,24 @@
   ],
   "genre_src": "deezer",
   "genre_tried": 1798214508
+ },
+ {
+  "title": "Drop You Vivid Colours",
+  "artist": "Luminous Orange",
+  "date": "2002-01-01",
+  "tracks": 10,
+  "year": "2002",
+  "id": 818,
+  "added": "2026-12-26T12:07:23",
+  "genres": [
+   "Rock"
+  ],
+  "styles": [
+   "Shoegaze"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7431"
  }
 ]
