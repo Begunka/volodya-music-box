@@ -17051,5 +17051,28 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/7460"
+ },
+ {
+  "title": "Nusch Musiques De Francis Poulenc",
+  "artist": "Louis Philippe",
+  "date": "1999-01-01",
+  "tracks": 15,
+  "year": "1998",
+  "id": 823,
+  "added": "2026-12-26T21:40:08",
+  "reissue_year": "1999",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "genres": [
+   "Classical",
+   "Folk, World, & Country"
+  ],
+  "styles": [
+   "Vocal",
+   "Indie Pop",
+   "Baroque Pop"
+  ],
+  "genre_src": "discogs",
+  "genre_tried": 1798321306
  }
 ]
