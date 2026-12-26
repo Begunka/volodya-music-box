@@ -16989,5 +16989,42 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/7443"
+ },
+ {
+  "title": "The Off White Album",
+  "artist": "Martin Newell",
+  "date": "1995-01-01",
+  "tracks": 15,
+  "year": "1995",
+  "id": 820,
+  "added": "2026-12-26T16:59:39",
+  "genres": [
+   "Rock"
+  ],
+  "styles": [
+   "Pop Rock"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
+ },
+ {
+  "title": "The Heavy Blinkers",
+  "artist": "The Heavy Blinkers",
+  "date": "2000-01-01",
+  "tracks": 21,
+  "year": "2000",
+  "id": 821,
+  "added": "2026-12-26T16:59:51",
+  "genres": [
+   "Rock"
+  ],
+  "styles": [
+   "Pop Rock",
+   "Indie Rock"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
