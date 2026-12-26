@@ -17026,5 +17026,29 @@
   "genre_src": "discogs",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "The Red Shoes",
+  "artist": "Anthony Adverse",
+  "date": "1988-01-01",
+  "tracks": 10,
+  "year": "1988",
+  "id": 822,
+  "added": "2026-12-26T18:36:23",
+  "genres": [
+   "Jazz",
+   "Rock",
+   "Funk / Soul",
+   "Pop"
+  ],
+  "styles": [
+   "Indie Pop",
+   "Bossa Nova",
+   "Baroque Pop",
+   "New Wave"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
