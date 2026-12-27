@@ -17097,5 +17097,25 @@
   "genre_src": "discogs",
   "genre_tried": 1798370043,
   "post_url": "https://t.me/volodyamusicbox/7490"
+ },
+ {
+  "title": "Insignificance",
+  "artist": "Jim O'Rourke",
+  "date": "2001-11-19",
+  "tracks": 7,
+  "year": "2001",
+  "id": 825,
+  "added": "2026-12-27T13:04:21",
+  "genres": [
+   "Rock",
+   "Pop"
+  ],
+  "styles": [
+   "Alternative Rock"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7503"
  }
 ]
