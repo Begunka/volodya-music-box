@@ -17084,6 +17084,9 @@
   "year": "2010",
   "id": 824,
   "added": "2026-12-27T11:07:49",
+  "cover_ext": "webp",
+  "year_tried": 1798369932,
+  "disco_v": 3,
   "genres": [
    "Jazz",
    "Pop"
@@ -17091,9 +17094,7 @@
   "styles": [
    "Easy Listening"
   ],
-  "genre_src": "artist",
-  "cover_ext": "webp",
-  "year_tried": 1798369932,
-  "disco_v": 3
+  "genre_src": "discogs",
+  "genre_tried": 1798370043
  }
 ]
