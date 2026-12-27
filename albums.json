@@ -17075,5 +17075,25 @@
   "genre_src": "discogs",
   "genre_tried": 1798321306,
   "post_url": "https://t.me/volodyamusicbox/7473"
+ },
+ {
+  "title": "The Ocean Tango",
+  "artist": "The Ocean Tango (Louis Philippe & Testbild!)",
+  "date": "2010-11-29",
+  "tracks": 11,
+  "year": "2010",
+  "id": 824,
+  "added": "2026-12-27T11:07:49",
+  "genres": [
+   "Jazz",
+   "Pop"
+  ],
+  "styles": [
+   "Easy Listening"
+  ],
+  "genre_src": "artist",
+  "cover_ext": "webp",
+  "year_tried": 1798369932,
+  "disco_v": 3
  }
 ]
