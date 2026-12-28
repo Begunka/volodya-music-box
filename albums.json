@@ -17162,7 +17162,8 @@
   "genre_src": "discogs",
   "reissue_year": "2008",
   "year_checked": true,
-  "cover_ext": "webp"
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7536"
  },
  {
   "title": "Unheard (Rarities, 1991–2009)",
@@ -17183,5 +17184,44 @@
   ],
   "genre_src": "mb",
   "genre_tried": 1798483902
+ },
+ {
+  "title": "Turn On",
+  "artist": "Turn On",
+  "date": "1997-08",
+  "tracks": 11,
+  "year": "1997",
+  "id": 829,
+  "added": "2026-12-28T21:01:54",
+  "genres": [
+   "Electronic"
+  ],
+  "styles": [
+   "Experimental"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
+ },
+ {
+  "title": "Imprints",
+  "artist": "Sally Herbert",
+  "date": "2026-09-11",
+  "tracks": 13,
+  "year": "2026",
+  "id": 830,
+  "added": "2026-12-28T21:05:18",
+  "year_src": "discography",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "genres": [
+   "Rock",
+   "Pop"
+  ],
+  "styles": [
+   "Indie Pop"
+  ],
+  "genre_src": "itunes",
+  "genre_tried": 1798492254
  }
 ]
