@@ -17117,5 +17117,25 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/7503"
+ },
+ {
+  "title": "Portrait-Robot",
+  "artist": "Bertrand Burgalat",
+  "date": "2005-06-06",
+  "tracks": 21,
+  "year": "2005",
+  "id": 826,
+  "added": "2026-12-28T07:00:49",
+  "genres": [
+   "Electronic",
+   "Rock"
+  ],
+  "styles": [
+   "Pop Rock",
+   "Downtempo"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
