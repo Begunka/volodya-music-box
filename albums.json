@@ -17137,5 +17137,31 @@
   "genre_src": "discogs",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "Person Pitch",
+  "artist": "Panda Bear",
+  "date": "02-09-2008",
+  "tracks": 7,
+  "duration": "46min",
+  "genre": "Alternative",
+  "label": "Domino Recording Co",
+  "year": "2007",
+  "listen_url": "https://www.deezer.com/album/115459532",
+  "id": 827,
+  "added": "2026-12-28T16:51:03",
+  "genres": [
+   "Electronic",
+   "Rock"
+  ],
+  "styles": [
+   "Abstract",
+   "Experimental",
+   "Indie Rock"
+  ],
+  "genre_src": "discogs",
+  "reissue_year": "2008",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
