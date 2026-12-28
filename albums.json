@@ -17163,5 +17163,25 @@
   "reissue_year": "2008",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "Unheard (Rarities, 1991–2009)",
+  "artist": "Louis Philippe",
+  "date": "2020-04-25",
+  "tracks": 20,
+  "year": "2020",
+  "id": 828,
+  "added": "2026-12-28T18:50:49",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7513",
+  "genres": [
+   "Pop"
+  ],
+  "styles": [
+   "Baroque Pop"
+  ],
+  "genre_src": "mb",
+  "genre_tried": 1798483902
  }
 ]
