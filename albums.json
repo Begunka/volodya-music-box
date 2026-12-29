@@ -17245,5 +17245,24 @@
   ],
   "genre_src": "deezer",
   "genre_tried": 1798530988
+ },
+ {
+  "title": "Curtains",
+  "artist": "Tindersticks",
+  "date": "2018-04-20",
+  "tracks": 15,
+  "year": "1997",
+  "id": 832,
+  "added": "2026-12-29T18:46:51",
+  "genres": [
+   "Rock"
+  ],
+  "styles": [
+   "Art Rock"
+  ],
+  "genre_src": "discogs",
+  "reissue_year": "2018",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
