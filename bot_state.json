@@ -1,5 +1,5 @@
 {
- "offset": 857458616,
+ "offset": 857458622,
  "pending_comments": {
   "6476": 709
  },
@@ -51,6 +51,11 @@
    "post_id": 7423,
    "chat_id": -1003224722462,
    "comment_id": 28353
+  },
+  "advantagelucy|fanfare": {
+   "post_id": 7544,
+   "chat_id": -1003224722462,
+   "comment_id": 28564
   }
  },
  "group_copies": {
