@@ -17232,6 +17232,10 @@
   "year": "2004",
   "id": 831,
   "added": "2026-12-29T07:52:36",
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7544",
+  "year_tried": 1798530908,
+  "disco_v": 3,
   "genres": [
    "Folk, World, & Country"
   ],
@@ -17239,10 +17243,7 @@
    "J-pop",
    "Indie Rock"
   ],
-  "genre_src": "artist",
-  "cover_ext": "webp",
-  "post_url": "https://t.me/volodyamusicbox/7544",
-  "year_tried": 1798530908,
-  "disco_v": 3
+  "genre_src": "deezer",
+  "genre_tried": 1798530988
  }
 ]
