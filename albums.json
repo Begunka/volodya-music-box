@@ -17223,5 +17223,26 @@
   ],
   "genre_src": "itunes",
   "genre_tried": 1798492254
+ },
+ {
+  "title": "Fanfare",
+  "artist": "Advantage Lucy",
+  "date": "2004-04-01",
+  "tracks": 10,
+  "year": "2004",
+  "id": 831,
+  "added": "2026-12-29T07:52:36",
+  "genres": [
+   "Folk, World, & Country"
+  ],
+  "styles": [
+   "J-pop",
+   "Indie Rock"
+  ],
+  "genre_src": "artist",
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7544",
+  "year_tried": 1798530908,
+  "disco_v": 3
  }
 ]
