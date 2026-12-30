@@ -17310,5 +17310,27 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/7556"
+ },
+ {
+  "title": "The Road To The Sea",
+  "artist": "Louis Philippe & The Night Mail",
+  "date": "2025-05-02",
+  "tracks": 14,
+  "year": "2025",
+  "id": 835,
+  "added": "2026-12-30T20:01:12",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7563",
+  "genres": [
+   "Pop"
+  ],
+  "styles": [
+   "Vocal",
+   "Indie Pop",
+   "Baroque Pop"
+  ],
+  "genre_src": "discogs",
+  "genre_tried": 1798660913
  }
 ]
