@@ -17264,5 +17264,27 @@
   "reissue_year": "2018",
   "year_checked": true,
   "cover_ext": "webp"
+ },
+ {
+  "title": "He Has Left Us Alone But Shafts Of Light Sometimes Grace The Corner Of Our Rooms",
+  "artist": "Silver Mt. Zion",
+  "date": "13-03-2000",
+  "tracks": 8,
+  "duration": "47min",
+  "genre": "Alternative, Rock",
+  "label": "Constellation",
+  "year": "2000",
+  "listen_url": "https://www.deezer.com/album/63797792",
+  "id": 833,
+  "added": "2026-12-30T17:14:42",
+  "genres": [
+   "Rock"
+  ],
+  "styles": [
+   "Post Rock"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp"
  }
 ]
