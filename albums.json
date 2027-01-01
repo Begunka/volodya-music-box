@@ -17350,5 +17350,45 @@
   ],
   "genre_src": "itunes",
   "genre_tried": 1798796570
+ },
+ {
+  "title": "Cardinal",
+  "artist": "Cardinal",
+  "date": "2014-04-21",
+  "tracks": 20,
+  "year": "1994",
+  "id": 837,
+  "added": "2027-01-01T12:46:34",
+  "genres": [
+   "Rock"
+  ],
+  "styles": [
+   "Pop Rock",
+   "Indie Rock",
+   "Symphonic Rock"
+  ],
+  "genre_src": "discogs",
+  "reissue_year": "2014",
+  "year_checked": true,
+  "cover_ext": "webp"
+ },
+ {
+  "title": "Let Yourself Go",
+  "artist": "Jazz Rock Experience",
+  "date": "2018-03-23",
+  "tracks": 10,
+  "year": "2018",
+  "id": 838,
+  "added": "2027-01-01T12:47:23",
+  "genres": [
+   "Jazz"
+  ],
+  "styles": [
+   "Jazz-Funk"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7597"
  }
 ]
