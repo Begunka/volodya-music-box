@@ -1,8 +1,9 @@
 {
- "offset": 857458933,
+ "offset": 857458934,
  "pending_comments": {
   "6476": 709,
-  "7584": 0
+  "7584": 0,
+  "7627": 0
  },
  "pending_photo": {
   "message_id": 36,
@@ -52,6 +53,9 @@
    "post_id": 7423,
    "chat_id": -1003224722462,
    "comment_id": 28353
+  },
+  "etiennecharry|36erreurs": {
+   "post_id": 7627
   }
  },
  "group_copies": {
