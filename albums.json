@@ -17415,5 +17415,25 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/7610"
+ },
+ {
+  "title": "36 Erreurs",
+  "artist": "Etienne Charry",
+  "date": "2000-01-01",
+  "tracks": 36,
+  "year": "1999",
+  "id": 840,
+  "added": "2027-01-01T19:28:34",
+  "genres": [
+   "Rock"
+  ],
+  "styles": [
+   "Indie Rock"
+  ],
+  "genre_src": "discogs",
+  "reissue_year": "2000",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7627"
  }
 ]

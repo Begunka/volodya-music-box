@@ -1,9 +1,8 @@
 {
- "offset": 857458934,
+ "offset": 857459010,
  "pending_comments": {
   "6476": 709,
-  "7584": 0,
-  "7627": 0
+  "7584": 0
  },
  "pending_photo": {
   "message_id": 36,
@@ -53,21 +52,9 @@
    "post_id": 7423,
    "chat_id": -1003224722462,
    "comment_id": 28353
-  },
-  "etiennecharry|36erreurs": {
-   "post_id": 7627
   }
  },
  "group_copies": {
-  "6520": {
-   "chat": {
-    "id": -1003224722462
-   },
-   "message_id": 25244,
-   "forward_origin": {
-    "message_id": 6520
-   }
-  },
   "6537": {
    "chat": {
     "id": -1003224722462
@@ -957,6 +944,15 @@
    "message_id": 28737,
    "forward_origin": {
     "message_id": 7626
+   }
+  },
+  "7664": {
+   "chat": {
+    "id": -1003224722462
+   },
+   "message_id": 28778,
+   "forward_origin": {
+    "message_id": 7664
    }
   }
  },
