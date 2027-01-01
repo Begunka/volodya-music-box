@@ -17390,5 +17390,30 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/7597"
+ },
+ {
+  "title": "Aube radieuse - Serpents en flammes",
+  "artist": "Etienne Charry",
+  "date": "01-01-2001",
+  "tracks": 13,
+  "duration": "50min",
+  "genre": "Pop",
+  "label": "Tricatel",
+  "year": "2001",
+  "listen_url": "https://www.deezer.com/album/875757222",
+  "id": 839,
+  "added": "2027-01-01T17:38:46",
+  "genres": [
+   "Electronic"
+  ],
+  "styles": [
+   "Downtempo",
+   "Synth-pop",
+   "Experimental"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7610"
  }
 ]
