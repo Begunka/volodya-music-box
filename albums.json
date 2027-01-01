@@ -17332,5 +17332,22 @@
   ],
   "genre_src": "discogs",
   "genre_tried": 1798660913
+ },
+ {
+  "title": "log.5",
+  "artist": "Cyber the Maid",
+  "date": "2026-12-10",
+  "tracks": 10,
+  "year": "2026",
+  "id": 836,
+  "added": "2027-01-01T09:40:27",
+  "genres": [
+   "Rock"
+  ],
+  "genre_src": "artist",
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7584",
+  "year_tried": 1798796490,
+  "disco_v": 3
  }
 ]
