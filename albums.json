@@ -17456,5 +17456,25 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/7670"
+ },
+ {
+  "title": "Antipathy & Ideology",
+  "artist": "Brian Woodbury",
+  "date": "2020-12-28",
+  "tracks": 20,
+  "year": "2020",
+  "id": 842,
+  "added": "2027-01-02T14:37:19",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "genres": [
+   "Rock",
+   "Pop"
+  ],
+  "styles": [
+   "Experimental"
+  ],
+  "genre_src": "discogs",
+  "genre_tried": 1798900682
  }
 ]
