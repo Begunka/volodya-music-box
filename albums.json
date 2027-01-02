@@ -17435,5 +17435,26 @@
   "year_checked": true,
   "cover_ext": "webp",
   "post_url": "https://t.me/volodyamusicbox/7627"
+ },
+ {
+  "title": "Cavalcade",
+  "artist": "black midi",
+  "date": "2021-05-28",
+  "tracks": 8,
+  "year": "2021",
+  "id": 841,
+  "added": "2027-01-02T13:38:17",
+  "genres": [
+   "Rock"
+  ],
+  "styles": [
+   "Experimental",
+   "Art Rock",
+   "Math Rock"
+  ],
+  "genre_src": "discogs",
+  "year_checked": true,
+  "cover_ext": "webp",
+  "post_url": "https://t.me/volodyamusicbox/7670"
  }
 ]
